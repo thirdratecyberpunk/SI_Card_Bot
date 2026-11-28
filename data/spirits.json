@@ -890,6 +890,14 @@
       "https://cdn.callofthedahanways.com/spirits/breath-of-darkness-down-your-spine/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/breath-of-darkness-down-your-spine/panel-2.jpg"
     ],
+    "extraPanels": [
+      {
+        "name": "The Endless Dark",
+        "panel": [
+          "https://cdn.callofthedahanways.com/spirits/breath-of-darkness-down-your-spine/extra-panels/the-endless-dark/panel-1.png"
+        ]
+      }
+    ],
     "incarna": {
       "aliases": ["boddys", "spine", "nal"],
       "panel": [
