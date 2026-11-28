@@ -476,33 +476,47 @@ describe("incarna", () => {
 describe("innate", () => {
   const { innates } = require("../commands/spiritNames.js");
 
-  it("returns a spirit's innate as a JSON code block", async () => {
+  it("lays a spirit's innate out like its panel", async () => {
     const msg = createMockMessage();
-    await innate.execute(msg, ["Thundering", "Destruction"]);
-    const sent = msg.channel.send.mock.calls[0][0];
-    expect(sent).toMatch(/^```json\n[\s\S]*\n```$/);
-    const shown = JSON.parse(sent.slice("```json\n".length, -"\n```".length));
-    expect(shown).toMatchObject({
-      name: "Thundering Destruction",
-      spirit: "Lightning's Swift Strike",
-      speed: "slow",
-      range: { from: "Sacred Site", distance: 1 },
-      targetType: "land",
-      target: "Any",
-    });
-    expect(shown.levels).toHaveLength(4);
-    expect(shown.levels[0]).toEqual({
-      elements: { fire: 3, air: 2 },
-      effect: "Destroy 1 Town.",
-    });
+    await innate.execute(msg, ["Massive", "Flooding"]);
+    const lines = msg.channel.send.mock.calls[0][0].split("\n");
+    expect(lines[0]).toBe("### MASSIVE FLOODING");
+    expect(lines[1]).toBe("-# River Surges in Sunlight");
+    expect(lines[2]).toBe(
+      "**Speed** <:SpeedSlow:1181395807342178344> Slow  |  **Range** <:SacredSitePresence:1386717220817604646> 1  |  **Target Land** Any",
+    );
+    // one line per threshold, elements first
+    expect(lines.slice(4)).toHaveLength(3);
+    expect(lines[4]).toBe(
+      "**1**<:ESun:852590484353843200> **2**<:EWater:852604219894398986>  Push 1 <:InvaderExplorer:1386717229403345057>/<:InvaderTown:1386717208595529819>.",
+    );
   });
 
   it("names the aspect and the innate it replaces", async () => {
     const msg = createMockMessage();
     await innate.execute(msg, ["Lightning-Torn", "Skies"]);
+    expect(msg.channel.send.mock.calls[0][0]).toContain(
+      "-# Lightning's Swift Strike · Pandemonium aspect · replaces Thundering Destruction",
+    );
+  });
+
+  it("swaps icon words in rules text for their emoji", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, ["Why", "Don't", "You"]);
     const sent = msg.channel.send.mock.calls[0][0];
-    expect(sent).toContain('"aspect": "Pandemonium"');
-    expect(sent).toContain('"replaces": "Thundering Destruction"');
+    expect(sent).toContain("Add 1 <:TokenStrife:852366051848093756>.");
+    expect(sent).toContain(
+      "**3**<:ESun:852590484353843200> **or** **3**<:EFire:852590485549744180>",
+    );
+  });
+
+  it("shows the spirit's incarna as its emoji", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, ["Leave", "a", "Trail"]);
+    const sent = msg.channel.send.mock.calls[0][0];
+    const incarna = "<:IncarnaBreathOfDarknessBoDDYS:1386717457414225930>";
+    expect(sent).toContain(`You may Push ${incarna}.`);
+    expect(sent).toContain("-# Breath of Darkness Down Your Spine");
   });
 
   it("finds the closest innate for a partial or misspelt name", () => {

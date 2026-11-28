@@ -1,11 +1,12 @@
 const { innates } = require("./spiritNames.js");
 const levenshtein = require("js-levenshtein");
+const { INCARNA, icon, iconify } = require("../utils/emoji.cjs");
 
 module.exports = {
   name: "innate",
   description: "Shows the text of a spirit's or aspect's innate power.",
   details:
-    "Looks up an innate power by name - from a spirit's panel, or one an aspect adds or swaps in - and replies with its details (spirit, aspect, speed, range, target and each element threshold) as a JSON code block. Partial names and small typos find the closest match.",
+    "Looks up an innate power by name - from a spirit's panel, or one an aspect adds or swaps in - and replies with it laid out like the panel: speed, range and target, then each element threshold and its effect, using the game's icons as emoji. Partial names and small typos find the closest match.",
   public: true,
   options: [
     {
@@ -84,34 +85,89 @@ function findInnate(query, list = innates) {
   return bestScore <= maxDistance ? best : null;
 }
 
-/** What gets shown: the stored innate, with its owners named and ids dropped. */
-function displayObject(innate) {
-  const replaced = innate.replaces
-    ? innates.find((other) => other.id === innate.replaces)
-    : undefined;
-  return {
-    name: innate.name,
-    spirit: innate.spirit,
-    ...(innate.aspect && { aspect: innate.aspect }),
-    speed: innate.speed,
-    ...(innate.range && { range: innate.range }),
-    targetType: innate.targetType,
-    target: innate.target,
-    ...(innate.note && { note: innate.note }),
-    ...(replaced && { replaces: replaced.name }),
-    levels: innate.levels,
+const ELEMENT_ORDER = [
+  "sun",
+  "moon",
+  "fire",
+  "air",
+  "water",
+  "earth",
+  "plant",
+  "animal",
+];
+
+/**
+ * A function rendering this innate's rules text with icons: its incarna
+ * (named as "Incarna" or by its spirit's name) as the incarna's own emoji,
+ * then every other icon word.
+ */
+function rulesRenderer(innate) {
+  const ownerId = innate.id.slice(0, innate.id.lastIndexOf("/"));
+  const incarna = INCARNA[ownerId];
+  return (text) => {
+    let result = text;
+    if (incarna) {
+      result = result
+        .split(innate.spirit)
+        .join(incarna)
+        .replace(/\bIncarna\b/g, incarna);
+    }
+    return iconify(result);
   };
 }
 
+/** "**1**<sun> **2**<water>", in the printed element order. */
+function elementList(elements) {
+  return ELEMENT_ORDER.filter((element) => elements[element])
+    .map((element) => `**${elements[element]}**${icon(element, ` ${element}`)}`)
+    .join(" ");
+}
+
+function threshold(level, rules) {
+  let text = elementList(level.elements);
+  if (level.orElements) text += ` **or** ${elementList(level.orElements)}`;
+  if (level.requirement) text += ` *(${rules(level.requirement)})*`;
+  return text;
+}
+
 /**
- * The innate as a ```json block. Flat objects (elements, range) are kept on
- * one line so a four-level innate stays readable. Every innate fits in one
- * Discord message (tests/commands.test.js checks this).
+ * The innate laid out like its panel (and the wiki): name, then a
+ * speed / range / target bar, then one line per element threshold with
+ * icon words in the rules text swapped for their emoji. Every innate fits
+ * in one Discord message (tests/commands.test.js checks this).
  */
 function formatInnate(innate) {
-  const json = JSON.stringify(displayObject(innate), null, 2).replace(
-    /\{\n\s+([^{}[\]]*?)\n\s*\}/g,
-    (_match, body) => `{ ${body.replace(/,\n\s+/g, ", ")} }`,
-  );
-  return "```json\n" + json + "\n```";
+  const replaced = innate.replaces
+    ? innates.find((other) => other.id === innate.replaces)
+    : undefined;
+  const owner = [
+    innate.spirit,
+    innate.aspect && `${innate.aspect} aspect`,
+    replaced && `replaces ${replaced.name}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const rules = rulesRenderer(innate);
+  const speed = innate.speed === "fast" ? "Fast" : "Slow";
+  const range = innate.range
+    ? `${rules(innate.range.from)} ${innate.range.distance}`
+    : "—";
+  const targetLabel = innate.targetType === "land" ? "Target Land" : "Target";
+  const bar = [
+    `**Speed** ${icon(innate.speed)} ${speed}`,
+    `**Range** ${range}`,
+    `**${targetLabel}** ${rules(innate.target)}`,
+  ].join("  |  ");
+
+  return [
+    `### ${innate.name.toUpperCase()}`,
+    `-# ${owner}`,
+    bar,
+    ...(innate.note ? [`> ${rules(innate.note)}`] : []),
+    "",
+    ...innate.levels.map(
+      (level) => `${threshold(level, rules)}  ${rules(level.effect)}`,
+    ),
+  ].join("\n");
 }
