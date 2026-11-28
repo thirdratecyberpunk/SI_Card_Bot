@@ -17,6 +17,77 @@
       "https://cdn.callofthedahanways.com/spirits/a-spread-of-rampant-green/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/a-spread-of-rampant-green/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "a-spread-of-rampant-green/creepers-tear-into-mortar",
+        "name": "Creepers Tear into Mortar",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "moon": 1,
+              "plant": 2
+            },
+            "effect": "1 Damage to 1 Town/City."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "plant": 3
+            },
+            "effect": "Repeat this Power."
+          },
+          {
+            "elements": {
+              "moon": 3,
+              "plant": 4
+            },
+            "effect": "Repeat this Power again."
+          }
+        ]
+      },
+      {
+        "id": "a-spread-of-rampant-green/all-enveloping-green",
+        "name": "All-Enveloping Green",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "water": 1,
+              "plant": 3
+            },
+            "effect": "Defend 2."
+          },
+          {
+            "elements": {
+              "water": 2,
+              "plant": 4
+            },
+            "effect": "Instead, Defend 4."
+          },
+          {
+            "elements": {
+              "water": 3,
+              "earth": 1,
+              "plant": 5
+            },
+            "effect": "Also, remove 1 Blight."
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "a-spread-of-rampant-green/regrowth",
@@ -24,6 +95,50 @@
         "emote": "<:DestroyedPresence:1386717215302353037>",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/a-spread-of-rampant-green/aspects/regrowth/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "a-spread-of-rampant-green/regrowth/unbelievable-growth",
+            "name": "Unbelievable Growth",
+            "speed": "slow",
+            "targetType": "land",
+            "range": {
+              "from": "Presence",
+              "distance": 1
+            },
+            "target": "Any",
+            "replaces": "a-spread-of-rampant-green/all-enveloping-green",
+            "levels": [
+              {
+                "elements": {
+                  "water": 2,
+                  "plant": 3
+                },
+                "effect": "This Power may target any terrain."
+              },
+              {
+                "elements": {
+                  "water": 1,
+                  "plant": 3
+                },
+                "effect": "Add 1 Destroyed Presence."
+              },
+              {
+                "elements": {
+                  "water": 2,
+                  "plant": 4
+                },
+                "effect": "Add 1 Destroyed Presence."
+              },
+              {
+                "elements": {
+                  "water": 3,
+                  "plant": 5
+                },
+                "effect": "Add 1 Destroyed Presence to an adjacent land."
+              }
+            ]
+          }
         ]
       },
       {
@@ -33,6 +148,50 @@
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/a-spread-of-rampant-green/aspects/tangles/panel-1.jpg",
           "https://cdn.callofthedahanways.com/spirits/a-spread-of-rampant-green/aspects/tangles/panel-2.jpg"
+        ],
+        "innates": [
+          {
+            "id": "a-spread-of-rampant-green/tangles/impenetrable-tangles-of-greenery",
+            "name": "Impenetrable Tangles of Greenery",
+            "speed": "fast",
+            "targetType": "land",
+            "range": {
+              "from": "Presence",
+              "distance": 0
+            },
+            "target": "Any",
+            "replaces": "a-spread-of-rampant-green/creepers-tear-into-mortar",
+            "levels": [
+              {
+                "elements": {
+                  "sun": 1,
+                  "plant": 2
+                },
+                "effect": "Add 1 Wilds."
+              },
+              {
+                "elements": {
+                  "sun": 2,
+                  "plant": 3
+                },
+                "effect": "Push 1 Explorer."
+              },
+              {
+                "elements": {
+                  "sun": 2,
+                  "plant": 4
+                },
+                "effect": "Isolate target land."
+              },
+              {
+                "elements": {
+                  "sun": 3,
+                  "plant": 5
+                },
+                "effect": "Downgrade 1 City. Add 1 Wilds."
+              }
+            ]
+          }
         ]
       }
     ]
@@ -55,6 +214,66 @@
       "https://cdn.callofthedahanways.com/spirits/bringer-of-dreams-and-nightmares/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/bringer-of-dreams-and-nightmares/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "bringer-of-dreams-and-nightmares/spirits-may-yet-dream",
+        "name": "Spirits May Yet Dream",
+        "speed": "fast",
+        "targetType": "spirit",
+        "target": "Any Spirit",
+        "levels": [
+          {
+            "elements": {
+              "moon": 2,
+              "air": 2
+            },
+            "effect": "Turn any face down Fear Card face-up. (It's earned/resolved normally, but players can see what's coming)"
+          },
+          {
+            "elements": {
+              "moon": 3
+            },
+            "effect": "Target Spirit gains an element that they have at least 1 of."
+          }
+        ]
+      },
+      {
+        "id": "bringer-of-dreams-and-nightmares/night-terrors",
+        "name": "Night Terrors",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Invaders",
+        "levels": [
+          {
+            "elements": {
+              "moon": 1,
+              "air": 1
+            },
+            "effect": "1 Fear"
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "air": 1,
+              "animal": 1
+            },
+            "effect": "1 Fear"
+          },
+          {
+            "elements": {
+              "moon": 3,
+              "air": 2,
+              "animal": 1
+            },
+            "effect": "1 Fear"
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "bringer-of-dreams-and-nightmares/enticing",
@@ -62,6 +281,52 @@
         "emote": "🧲",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/bringer-of-dreams-and-nightmares/aspects/enticing/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "bringer-of-dreams-and-nightmares/enticing/enticing-and-lulling-dreams",
+            "name": "Enticing and Lulling Dreams",
+            "speed": "fast",
+            "targetType": "land",
+            "range": {
+              "from": "Presence",
+              "distance": 1
+            },
+            "target": "Any",
+            "replaces": "bringer-of-dreams-and-nightmares/night-terrors",
+            "levels": [
+              {
+                "elements": {
+                  "moon": 2,
+                  "air": 1
+                },
+                "effect": "Each Invader/Dahan does -1 Damage while in target land."
+              },
+              {
+                "elements": {
+                  "moon": 2,
+                  "animal": 2
+                },
+                "effect": "Gather up to 1 Explorer/Town."
+              },
+              {
+                "elements": {
+                  "moon": 3,
+                  "air": 2,
+                  "animal": 1
+                },
+                "effect": "Each Invader/Dahan does -1 Damage while in target land."
+              },
+              {
+                "elements": {
+                  "moon": 4,
+                  "air": 3,
+                  "animal": 2
+                },
+                "effect": "Gather up to 4 Explorers/Towns."
+              }
+            ]
+          }
         ]
       },
       {
@@ -92,6 +357,75 @@
       "https://cdn.callofthedahanways.com/spirits/downpour-drenches-the-world/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/downpour-drenches-the-world/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "downpour-drenches-the-world/rain-and-mud-suppress-conflict",
+        "name": "Rain and Mud Suppress Conflict",
+        "speed": "fast",
+        "targetType": "spirit",
+        "target": "Yourself",
+        "levels": [
+          {
+            "elements": {
+              "air": 1,
+              "water": 3
+            },
+            "effect": "Each of your Presence grants Defend 1 and lowers Dahan counterattack damage by 1. (Total, in its land.)"
+          },
+          {
+            "elements": {
+              "water": 5,
+              "earth": 1
+            },
+            "effect": "Each of your Presence grants Defend 1 and lowers Dahan counterattack damage by 1."
+          },
+          {
+            "elements": {
+              "air": 3,
+              "water": 9,
+              "earth": 2
+            },
+            "effect": "2 Fear. In your lands, Invaders and Dahan have -1 Health (min 1)."
+          }
+        ]
+      },
+      {
+        "id": "downpour-drenches-the-world/water-nourishes-lifes-growth",
+        "name": "Water Nourishes Life's Growth",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "water": 3,
+              "plant": 2
+            },
+            "effect": "Gain 1 Energy. You may remove 1 Blight by removing one of your Presence (From target land)."
+          },
+          {
+            "elements": {
+              "water": 5,
+              "earth": 1,
+              "plant": 2
+            },
+            "effect": "Gain +1 Energy. Gather up to 1 Dahan."
+          },
+          {
+            "elements": {
+              "water": 7,
+              "earth": 2,
+              "plant": 3
+            },
+            "effect": "When Blight would be added to target land, instead leave it on the card."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -114,6 +448,78 @@
       "https://cdn.callofthedahanways.com/spirits/finder-of-paths-unseen/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/finder-of-paths-unseen/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "finder-of-paths-unseen/lay-paths-they-cannot-help-but-walk",
+        "name": "Lay Paths They Cannot Help but Walk",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "moon": 2,
+              "air": 2
+            },
+            "effect": "Push up to half (rounded down) of Invaders from target land. Do likewise for Dahan, Presence, and Beasts(each separately)."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "air": 2
+            },
+            "effect": "Push up to 1 Invader/Dahan/Presence/Beasts."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "air": 4,
+              "water": 3
+            },
+            "effect": "Repeat this Power."
+          }
+        ]
+      },
+      {
+        "id": "finder-of-paths-unseen/close-the-ways",
+        "name": "Close the Ways",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "note": "Target each level of this as a separate Power.",
+        "levels": [
+          {
+            "elements": {
+              "air": 1,
+              "water": 2
+            },
+            "effect": "Isolate target land."
+          },
+          {
+            "elements": {
+              "air": 2,
+              "earth": 2
+            },
+            "effect": "Isolate target land."
+          },
+          {
+            "elements": {
+              "air": 3,
+              "plant": 2
+            },
+            "effect": "Isolate target land."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -133,6 +539,64 @@
     "panel": [
       "https://cdn.callofthedahanways.com/spirits/fractured-days-split-the-sky/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/fractured-days-split-the-sky/panel-2.jpg"
+    ],
+    "innates": [
+      {
+        "id": "fractured-days-split-the-sky/slip-the-flow-of-time",
+        "name": "Slip the Flow of Time",
+        "speed": "fast",
+        "targetType": "spirit",
+        "target": "Any Spirit",
+        "note": "You may use this Power any number of times. Cost to Use: 1 Time per previous use this turn.",
+        "levels": [
+          {
+            "elements": {
+              "moon": 3,
+              "air": 1
+            },
+            "effect": "Target Spirit may Resolve 1 Slow Power now."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "moon": 2
+            },
+            "effect": "Target Spirit may Reclaim 1 Power Card from their discarded or played cards. (If they Reclaim a card from play, they lose its Elements.)"
+          },
+          {
+            "elements": {
+              "sun": 3,
+              "air": 2
+            },
+            "effect": "Target Spirit may play a Power Card by paying its cost."
+          }
+        ]
+      },
+      {
+        "id": "fractured-days-split-the-sky/visions-of-a-shifting-future",
+        "name": "Visions of a Shifting Future",
+        "speed": "slow",
+        "targetType": "spirit",
+        "target": "Yourself",
+        "levels": [
+          {
+            "elements": {
+              "sun": 1,
+              "moon": 2,
+              "air": 2
+            },
+            "effect": "Look at the top card of either the Invader Deck or (if relevant) the Event Deck. Return it, then shuffle that deck's top 2 cards. (For the Invader Deck, differing Invader Stages may give away which card is next.)"
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "moon": 3,
+              "air": 2
+            },
+            "effect": "Instead of returning-and-shuffling, you may put the card you looked at on the bottom of its deck. You may not do this for cards specially placed during Setup."
+          }
+        ]
+      }
     ],
     "aspects": []
   },
@@ -154,6 +618,77 @@
       "https://cdn.callofthedahanways.com/spirits/grinning-trickster-stirs-up-trouble/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/grinning-trickster-stirs-up-trouble/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "grinning-trickster-stirs-up-trouble/lets-see-what-happens",
+        "name": "Let's See What Happens",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Invaders",
+        "levels": [
+          {
+            "elements": {
+              "moon": 1,
+              "fire": 1,
+              "air": 2
+            },
+            "effect": "Discard Minor Powers from the deck until you get one that targets a land. Use its text effects on target land immediately, ignoring normal Range/Targeting restrictions. All \"up to\" instructions must be used at max. value. Treat all \"OR\"s as \"AND\"s. (It is not considered a card of yours or a card in play. Its effects are treated as performed by this Power, as if its text were copied here.)"
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "fire": 1,
+              "air": 2
+            },
+            "effect": "You may Forget a Power Card to gain the just-used Power Card (to hand) and 1 Energy."
+          }
+        ]
+      },
+      {
+        "id": "grinning-trickster-stirs-up-trouble/why-dont-you-and-them-fight",
+        "name": "Why Don't You and Them Fight",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Invaders",
+        "levels": [
+          {
+            "elements": {
+              "moon": 3
+            },
+            "effect": "This Power may be Slow."
+          },
+          {
+            "elements": {
+              "air": 3
+            },
+            "effect": "Add 1 Strife."
+          },
+          {
+            "elements": {
+              "sun": 3
+            },
+            "orElements": {
+              "fire": 3
+            },
+            "effect": "1 Invader and 1 Dahan deal Damage to each other."
+          },
+          {
+            "elements": {
+              "animal": 3
+            },
+            "effect": "If target land has Beasts, 2 Damage. Otherwise, you may Gather 1 Beasts."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -174,6 +709,81 @@
       "https://cdn.callofthedahanways.com/spirits/heart-of-the-wildfire/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/heart-of-the-wildfire/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "heart-of-the-wildfire/firestorm",
+        "name": "Firestorm",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Blight",
+        "levels": [
+          {
+            "elements": {
+              "plant": 1
+            },
+            "effect": "1 Damage per 2 Fire you have."
+          },
+          {
+            "elements": {
+              "plant": 3
+            },
+            "effect": "Instead, 1 Damage per Fire you have."
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "air": 2
+            },
+            "effect": "Split this Power's Damage however desired between target land and any number of your lands with Blight."
+          },
+          {
+            "elements": {
+              "fire": 7
+            },
+            "effect": "In a land with Blight where you have Presence, Push all Dahan. Destroy all Invaders and Beasts. Add 1 Blight."
+          }
+        ]
+      },
+      {
+        "id": "heart-of-the-wildfire/the-burned-land-regrows",
+        "name": "The Burned Land Regrows",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "fire": 4,
+              "plant": 1
+            },
+            "effect": "If target land has 2 Blight or more, remove 1 Blight"
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "plant": 2
+            },
+            "effect": "Instead, remove 1 Blight."
+          },
+          {
+            "elements": {
+              "fire": 5,
+              "earth": 2,
+              "plant": 2
+            },
+            "effect": "Remove another Blight."
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "heart-of-the-wildfire/transforming",
@@ -181,6 +791,41 @@
         "emote": "🏳️‍⚧️",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/heart-of-the-wildfire/aspects/transforming/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "heart-of-the-wildfire/transforming/exaltation-of-the-transforming-flame",
+            "name": "Exaltation of the Transforming Flame",
+            "speed": "fast",
+            "targetType": "spirit",
+            "target": "Another Spirit",
+            "replaces": "heart-of-the-wildfire/the-burned-land-regrows",
+            "levels": [
+              {
+                "elements": {
+                  "fire": 4,
+                  "plant": 1
+                },
+                "effect": "Target Spirit may Forget a Power Card to gain a Power Card and 1 of Any Element. You may do likewise."
+              },
+              {
+                "elements": {
+                  "fire": 3,
+                  "earth": 1,
+                  "plant": 2
+                },
+                "effect": "Target Spirit may pay 1 Energy to Replace 1 Blight with 1 Badlands in one of their lands. You may do likewise."
+              },
+              {
+                "elements": {
+                  "sun": 1,
+                  "fire": 3,
+                  "animal": 1
+                },
+                "effect": "Target Spirit may Replace 1 Explorer with 1 Beasts in one of their lands. You may do likewise."
+              }
+            ]
+          }
         ]
       }
     ]
@@ -202,6 +847,80 @@
     "panel": [
       "https://cdn.callofthedahanways.com/spirits/keeper-of-the-forbidden-wilds/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/keeper-of-the-forbidden-wilds/panel-2.jpg"
+    ],
+    "innates": [
+      {
+        "id": "keeper-of-the-forbidden-wilds/punish-those-who-trespass",
+        "name": "Punish Those Who Trespass",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "sun": 2,
+              "fire": 1,
+              "plant": 2
+            },
+            "effect": "2 Damage. Destroy 1 Dahan."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "fire": 2,
+              "plant": 3
+            },
+            "effect": "+1 Damage per Sun Plant you have."
+          },
+          {
+            "elements": {
+              "plant": 4
+            },
+            "effect": "Split this Power's Damage however desired between target land and another 1 of your lands."
+          }
+        ]
+      },
+      {
+        "id": "keeper-of-the-forbidden-wilds/spreading-wilds",
+        "name": "Spreading Wilds",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "No Blight",
+        "levels": [
+          {
+            "elements": {
+              "sun": 2
+            },
+            "effect": "Push 1 Explorer from target land per 2 Sun you have."
+          },
+          {
+            "elements": {
+              "plant": 1
+            },
+            "effect": "If target land has no Explorer, add 1 Wilds."
+          },
+          {
+            "elements": {
+              "plant": 3
+            },
+            "effect": "This Power has +1 Range."
+          },
+          {
+            "elements": {
+              "air": 1
+            },
+            "effect": "This Power has +1 Range."
+          }
+        ]
+      }
     ],
     "aspects": [
       {
@@ -233,6 +952,51 @@
       "https://cdn.callofthedahanways.com/spirits/lightnings-swift-strike/panel-2.jpg"
     ],
     "powerProgression": "https://cdn.callofthedahanways.com/spirits/lightnings-swift-strike/power-progression.jpg",
+    "innates": [
+      {
+        "id": "lightnings-swift-strike/thundering-destruction",
+        "name": "Thundering Destruction",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "fire": 3,
+              "air": 2
+            },
+            "effect": "Destroy 1 Town."
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "air": 3
+            },
+            "effect": "You may instead destroy 1 City."
+          },
+          {
+            "elements": {
+              "fire": 5,
+              "air": 4,
+              "water": 1
+            },
+            "effect": "Also, Destroy 1 Town/City."
+          },
+          {
+            "elements": {
+              "fire": 5,
+              "air": 5,
+              "water": 2
+            },
+            "effect": "Also, Destroy 1 Town/City."
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "lightnings-swift-strike/pandemonium",
@@ -240,6 +1004,52 @@
         "emote": "🐼",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/lightnings-swift-strike/aspects/pandemonium/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "lightnings-swift-strike/pandemonium/lightning-torn-skies-incite-pandemonium",
+            "name": "Lightning-Torn Skies Incite Pandemonium",
+            "speed": "slow",
+            "targetType": "land",
+            "range": {
+              "from": "Sacred Site",
+              "distance": 1
+            },
+            "target": "Invaders",
+            "replaces": "lightnings-swift-strike/thundering-destruction",
+            "levels": [
+              {
+                "elements": {
+                  "fire": 3,
+                  "air": 2
+                },
+                "effect": "2 Fear. Add 1 Strife."
+              },
+              {
+                "elements": {
+                  "fire": 4,
+                  "air": 3
+                },
+                "effect": "2 Fear. Add 1 Strife."
+              },
+              {
+                "elements": {
+                  "moon": 1,
+                  "fire": 5,
+                  "air": 4
+                },
+                "effect": "3 Fear. Add 1 Strife."
+              },
+              {
+                "elements": {
+                  "moon": 2,
+                  "fire": 5,
+                  "air": 5
+                },
+                "effect": "4 Fear. Add 1 Strife."
+              }
+            ]
+          }
         ]
       },
       {
@@ -248,6 +1058,43 @@
         "emote": "<:EAir:852604219210727434>",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/lightnings-swift-strike/aspects/wind/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "lightnings-swift-strike/wind/exaltation-of-the-storm-wind",
+            "name": "Exaltation of the Storm-Wind",
+            "speed": "fast",
+            "targetType": "spirit",
+            "target": "Another Spirit",
+            "levels": [
+              {
+                "elements": {
+                  "air": 1
+                },
+                "effect": "This turn, you and target Spirit may each make one of your non-Major Slow Powers Fast."
+              },
+              {
+                "elements": {
+                  "air": 3
+                },
+                "effect": "You and target Spirit each gain +1 Range with all your Powers this turn."
+              },
+              {
+                "elements": {
+                  "air": 4,
+                  "water": 1
+                },
+                "effect": "You and target Spirit may each Push up to 2 Explorers from one of your respective lands."
+              },
+              {
+                "elements": {
+                  "air": 5,
+                  "water": 2
+                },
+                "effect": "Repeat this Power."
+              }
+            ]
+          }
         ]
       },
       {
@@ -265,6 +1112,41 @@
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/lightnings-swift-strike/aspects/sparking/panel-1.jpg",
           "https://cdn.callofthedahanways.com/spirits/lightnings-swift-strike/aspects/sparking/panel-2.jpg"
+        ],
+        "innates": [
+          {
+            "id": "lightnings-swift-strike/sparking/gift-of-the-sparking-sky",
+            "name": "Gift of the Sparking Sky",
+            "speed": "fast",
+            "targetType": "spirit",
+            "target": "Any Spirit",
+            "replaces": "lightnings-swift-strike/thundering-destruction",
+            "levels": [
+              {
+                "elements": {
+                  "sun": 2,
+                  "fire": 5,
+                  "air": 3
+                },
+                "effect": "Once this turn, after target Spirit uses a Power that targets a land, they may do 1 Damage to each Invader in that land. (This is their Action and gets all benefits and penalties that apply to their Powers.)"
+              },
+              {
+                "elements": {
+                  "fire": 2,
+                  "air": 2
+                },
+                "effect": "Target Spirit gains a Minor Power."
+              },
+              {
+                "elements": {
+                  "sun": 1,
+                  "fire": 3,
+                  "air": 2
+                },
+                "effect": "Target Spirit may play a Power Card by paying its cost. (If you target yourself, its Elements arrive too late to apply to prior thresholds of this Power.)"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -287,6 +1169,89 @@
       "https://cdn.callofthedahanways.com/spirits/lure-of-the-deep-wilderness/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/lure-of-the-deep-wilderness/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "lure-of-the-deep-wilderness/forsake-society-to-chase-after-dreams",
+        "name": "Forsake Society to Chase After Dreams",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Invaders",
+        "note": "After this Power replaces pieces with Explorer: Gather any number of those Explorer into your lands. If target land has any Town/City remaining, 1 Fear.",
+        "levels": [
+          {
+            "elements": {
+              "moon": 2
+            },
+            "effect": "Replace 1 Explorer with 1 Explorer."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "air": 1
+            },
+            "effect": "Instead, replace 1 Town with 2 Explorer."
+          },
+          {
+            "elements": {
+              "moon": 3,
+              "air": 2,
+              "animal": 1
+            },
+            "effect": "Instead, replace 1 City with 3 Explorer."
+          },
+          {
+            "elements": {
+              "air": 4
+            },
+            "effect": "Repeat this Power."
+          }
+        ]
+      },
+      {
+        "id": "lure-of-the-deep-wilderness/never-heard-from-again",
+        "name": "Never Heard from Again",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Inland",
+        "note": "If this Power destroys any Explorer, 1 Fear. If this Power destroys 5 or more Explorer, +1 Fear.",
+        "levels": [
+          {
+            "elements": {
+              "fire": 1,
+              "plant": 3
+            },
+            "effect": "Add 1 Badlands"
+          },
+          {
+            "elements": {
+              "plant": 2
+            },
+            "effect": "Destroy up to 2 Explorer per Badlands/Beasts/Disease/Wilds."
+          },
+          {
+            "elements": {
+              "plant": 4,
+              "animal": 1
+            },
+            "effect": "2 Damage."
+          },
+          {
+            "elements": {
+              "plant": 6
+            },
+            "effect": "Repeat this Power."
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "lure-of-the-deep-wilderness/lair",
@@ -300,7 +1265,43 @@
           "panel": [
             "https://cdn.callofthedahanways.com/spirits/lure-of-the-deep-wilderness/aspects/lair/incarna/panel-1.png"
           ]
-        }
+        },
+        "innates": [
+          {
+            "id": "lure-of-the-deep-wilderness/lair/a-single-alluring-lair",
+            "name": "A Single Alluring Lair",
+            "speed": "fast",
+            "targetType": "land",
+            "range": {
+              "from": "Presence",
+              "distance": 0
+            },
+            "target": "Incarna",
+            "replaces": "lure-of-the-deep-wilderness/forsake-society-to-chase-after-dreams",
+            "levels": [
+              {
+                "elements": {
+                  "moon": 1
+                },
+                "effect": "For every 3 Explorers/Dahan, Downgrade a different Town/City."
+              },
+              {
+                "elements": {
+                  "moon": 3,
+                  "air": 1
+                },
+                "effect": "Gather 1 Explorer/Town and 1 Dahan."
+              },
+              {
+                "elements": {
+                  "moon": 4,
+                  "air": 1
+                },
+                "effect": "Once for every 6 Explorers/Dahan present (at your Incarna): Gather any Invader within Range equal to the amount of Air you have one land towards your Incarna."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -323,6 +1324,91 @@
       "https://cdn.callofthedahanways.com/spirits/many-minds-move-as-one/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/many-minds-move-as-one/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "many-minds-move-as-one/the-teeming-host-arrives",
+        "name": "The Teeming Host Arrives",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 2
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "air": 2,
+              "animal": 1
+            },
+            "effect": "Gather up to 1 Beasts."
+          },
+          {
+            "elements": {
+              "air": 3,
+              "water": 1,
+              "animal": 2
+            },
+            "effect": "Instead, Gather up to 1 Beasts per Air you have."
+          },
+          {
+            "elements": {
+              "fire": 1,
+              "air": 4,
+              "animal": 2
+            },
+            "effect": "Push up to 3 Beasts."
+          }
+        ]
+      },
+      {
+        "id": "many-minds-move-as-one/beset-and-confound-the-invaders",
+        "name": "Beset and Confound the Invaders",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 2
+        },
+        "target": "Invaders",
+        "note": "Beasts (below) checks the number of Beasts in target land.",
+        "levels": [
+          {
+            "elements": {
+              "air": 1,
+              "animal": 2
+            },
+            "requirement": "2 Beasts in Target Land",
+            "effect": "2 Fear and Defend 2."
+          },
+          {
+            "elements": {
+              "air": 2,
+              "animal": 3
+            },
+            "requirement": "3 Beasts in Target Land",
+            "effect": "Instead, 3 Fear and Defend 4."
+          },
+          {
+            "elements": {
+              "air": 3,
+              "animal": 4
+            },
+            "requirement": "4 Beasts in Target Land",
+            "effect": "Instead, 4 Fear and Defend 7."
+          },
+          {
+            "elements": {
+              "air": 4,
+              "earth": 1,
+              "animal": 5
+            },
+            "requirement": "5 Beasts in Target Land",
+            "effect": "Instead, 6 Fear and Defend 10."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -343,6 +1429,79 @@
       "https://cdn.callofthedahanways.com/spirits/oceans-hungry-grasp/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/oceans-hungry-grasp/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "oceans-hungry-grasp/pound-ships-to-splinters",
+        "name": "Pound Ships to Splinters",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Coastal",
+        "levels": [
+          {
+            "elements": {
+              "moon": 1,
+              "air": 1,
+              "water": 2
+            },
+            "effect": "1 Fear."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "air": 1,
+              "water": 3
+            },
+            "effect": "+1 Fear."
+          },
+          {
+            "elements": {
+              "moon": 3,
+              "air": 2,
+              "water": 4
+            },
+            "effect": "+2 Fear."
+          }
+        ]
+      },
+      {
+        "id": "oceans-hungry-grasp/ocean-breaks-the-shore",
+        "name": "Ocean Breaks the Shore",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Coastal",
+        "levels": [
+          {
+            "elements": {
+              "water": 2,
+              "earth": 1
+            },
+            "effect": "Drown 1 Town."
+          },
+          {
+            "elements": {
+              "water": 3,
+              "earth": 2
+            },
+            "effect": "You may instead Drown 1 City."
+          },
+          {
+            "elements": {
+              "water": 4,
+              "earth": 3
+            },
+            "effect": "Also, Drown 1 Town/City."
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "oceans-hungry-grasp/deeps",
@@ -351,6 +1510,76 @@
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/oceans-hungry-grasp/aspects/deeps/panel-1.jpg",
           "https://cdn.callofthedahanways.com/spirits/oceans-hungry-grasp/aspects/deeps/panel-2.jpg"
+        ],
+        "innates": [
+          {
+            "id": "oceans-hungry-grasp/deeps/water-eats-away-the-deep-roots-of-earth",
+            "name": "Water Eats Away the Deep Roots of Earth",
+            "speed": "slow",
+            "targetType": "land",
+            "range": {
+              "from": "Presence",
+              "distance": 1
+            },
+            "target": "Coastal",
+            "replaces": "oceans-hungry-grasp/ocean-breaks-the-shore",
+            "levels": [
+              {
+                "elements": {
+                  "water": 2
+                },
+                "effect": "Add 1 Deeps."
+              },
+              {
+                "elements": {
+                  "water": 3
+                },
+                "effect": "Add 1 Deeps to a different Coastal land (on any board)."
+              },
+              {
+                "elements": {
+                  "moon": 3,
+                  "water": 4,
+                  "earth": 3
+                },
+                "effect": "Add 1 Deeps to a third Coastal land (on any board)."
+              }
+            ]
+          },
+          {
+            "id": "oceans-hungry-grasp/deeps/reclaimed-by-the-deeps",
+            "name": "Reclaimed by the Deeps",
+            "speed": "slow",
+            "targetType": "land",
+            "range": {
+              "from": "Presence",
+              "distance": 1
+            },
+            "target": "Deeps",
+            "replaces": "oceans-hungry-grasp/pound-ships-to-splinters",
+            "levels": [
+              {
+                "elements": {
+                  "water": 2
+                },
+                "effect": "1 Damage per Deeps, to Towns/Cities only."
+              },
+              {
+                "elements": {
+                  "water": 4,
+                  "earth": 2
+                },
+                "effect": "If at least 3 Deeps and no Towns/Cities are present:Drown all Explorers/Dahan. Push all but 2 Deeps. Target land permanently becomes part of the Ocean on its board. Flip all remaining Deeps; they are reminder markers for the expanded Ocean."
+              },
+              {
+                "elements": {
+                  "moon": 2,
+                  "water": 3
+                },
+                "effect": "Repeat this Power in target land or in a land with your Presence."
+              }
+            ]
+          }
         ]
       }
     ]
@@ -369,6 +1598,43 @@
       "https://cdn.callofthedahanways.com/spirits/river-surges-in-sunlight/panel-2.jpg"
     ],
     "powerProgression": "https://cdn.callofthedahanways.com/spirits/river-surges-in-sunlight/power-progression.jpg",
+    "innates": [
+      {
+        "id": "river-surges-in-sunlight/massive-flooding",
+        "name": "Massive Flooding",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "sun": 1,
+              "water": 2
+            },
+            "effect": "Push 1 Explorer/Town."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "water": 3
+            },
+            "effect": "Instead, 2 Damage. Push up to 3 Explorer/Town."
+          },
+          {
+            "elements": {
+              "sun": 3,
+              "water": 4,
+              "earth": 1
+            },
+            "effect": "Instead, 2 Damage to each Invader."
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "river-surges-in-sunlight/sunshine",
@@ -376,6 +1642,37 @@
         "emote": "<:ESun:852590484353843200>",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/river-surges-in-sunlight/aspects/sunshine/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "river-surges-in-sunlight/sunshine/boon-of-sunshines-promise",
+            "name": "Boon of Sunshine's Promise",
+            "speed": "fast",
+            "targetType": "spirit",
+            "target": "Another Spirit",
+            "levels": [
+              {
+                "elements": {
+                  "sun": 2
+                },
+                "effect": "Target Spirit gains Energy equal to 1 less than the highest uncovered number on your Energy track."
+              },
+              {
+                "elements": {
+                  "sun": 3,
+                  "water": 1
+                },
+                "effect": "You also gain that much Energy."
+              },
+              {
+                "elements": {
+                  "sun": 4,
+                  "water": 2
+                },
+                "effect": "Target Spirit may Remove 1 Blight from one of their lands with Dahan."
+              }
+            ]
+          }
         ]
       },
       {
@@ -392,6 +1689,53 @@
         "emote": "<:Defend:1386718325694005350>",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/river-surges-in-sunlight/aspects/haven/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "river-surges-in-sunlight/haven/call-to-a-sunlit-haven",
+            "name": "Call to a Sunlit Haven",
+            "speed": "fast",
+            "targetType": "land",
+            "range": {
+              "from": "Sacred Site",
+              "distance": 0
+            },
+            "target": "Any",
+            "note": "E is the highest uncovered number on your Energy track.",
+            "replaces": "river-surges-in-sunlight/massive-flooding",
+            "levels": [
+              {
+                "elements": {
+                  "sun": 1,
+                  "water": 1
+                },
+                "effect": "Defend E."
+              },
+              {
+                "elements": {
+                  "sun": 1,
+                  "water": 2,
+                  "earth": 1
+                },
+                "effect": "In an adjacent land with your Presence, Defend E."
+              },
+              {
+                "elements": {
+                  "sun": 1,
+                  "animal": 1
+                },
+                "effect": "In target land or an adjacent land with your Presence, Gather up to E Dahan."
+              },
+              {
+                "elements": {
+                  "sun": 1,
+                  "water": 1,
+                  "plant": 2
+                },
+                "effect": "Remove up to E Health worth of Invaders."
+              }
+            ]
+          }
         ]
       }
     ]
@@ -414,6 +1758,78 @@
       "https://cdn.callofthedahanways.com/spirits/serpent-slumbering-beneath-the-island/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/serpent-slumbering-beneath-the-island/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "serpent-slumbering-beneath-the-island/serpent-wakes-in-power",
+        "name": "Serpent Wakes in Power",
+        "speed": "slow",
+        "targetType": "spirit",
+        "target": "Yourself",
+        "levels": [
+          {
+            "elements": {
+              "fire": 2,
+              "water": 1,
+              "plant": 1
+            },
+            "effect": "Gain 1 Energy. Other spirits with any Absorbed Presence also gain 1 Energy."
+          },
+          {
+            "elements": {
+              "water": 2,
+              "earth": 3,
+              "plant": 2
+            },
+            "effect": "Add 1 Presence to 1 Range. Other spirits with 2 or more Absorbed Presence may do likewise."
+          },
+          {
+            "elements": {
+              "fire": 3,
+              "water": 3,
+              "earth": 3,
+              "plant": 3
+            },
+            "effect": "Gain a Major Power without Forgetting. Other Spirits with 3 or more Absorbed Presence may do likewise."
+          }
+        ]
+      },
+      {
+        "id": "serpent-slumbering-beneath-the-island/serpent-rouses-in-anger",
+        "name": "Serpent Rouses in Anger",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "fire": 1,
+              "earth": 1
+            },
+            "effect": "For each Fire Earth you have, 1 Damage to 1 Town/City."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "earth": 2
+            },
+            "effect": "For each 2 Moon 2 Earth you have, 2 Fear and you may Push 1 Town from target land."
+          },
+          {
+            "elements": {
+              "moon": 5,
+              "fire": 6,
+              "earth": 6
+            },
+            "requirement": "Pay 7 Energy",
+            "effect": "In every land in the game: X Damage, where X is the number of Presence you have in and adjacent to that land."
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "serpent-slumbering-beneath-the-island/locus",
@@ -429,7 +1845,34 @@
             "https://cdn.callofthedahanways.com/spirits/serpent-slumbering-beneath-the-island/aspects/locus/incarna/panel-1.png",
             "https://cdn.callofthedahanways.com/spirits/serpent-slumbering-beneath-the-island/aspects/locus/incarna/panel-2.png"
           ]
-        }
+        },
+        "innates": [
+          {
+            "id": "serpent-slumbering-beneath-the-island/locus/strength-of-the-waking-island",
+            "name": "Strength of the Waking Island",
+            "speed": "fast",
+            "targetType": "spirit",
+            "target": "Yourself",
+            "replaces": "serpent-slumbering-beneath-the-island/serpent-wakes-in-power",
+            "levels": [
+              {
+                "elements": {
+                  "water": 2,
+                  "earth": 1
+                },
+                "effect": "After a Spirit uses a land-targeting Power Card, they may Repeat it at your Incarna by paying its cost. (Max. 1 Power Card per turn for each of their absorbed Presence.) You may help pay some or all of this cost. (These Repeats ignore Range and target requirements.)"
+              },
+              {
+                "elements": {
+                  "moon": 2,
+                  "earth": 2,
+                  "plant": 1
+                },
+                "effect": "Add 1 Vitality at your Incarna. If a Spirit has 2 or more absorbed Presence, you may instead Add 1 Vitality in one of their lands without Blight."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -452,6 +1895,43 @@
       "https://cdn.callofthedahanways.com/spirits/shadows-flicker-like-flame/panel-2.jpg"
     ],
     "powerProgression": "https://cdn.callofthedahanways.com/spirits/shadows-flicker-like-flame/power-progression.jpg",
+    "innates": [
+      {
+        "id": "shadows-flicker-like-flame/darkness-swallows-the-unwary",
+        "name": "Darkness Swallows the Unwary",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "moon": 2,
+              "fire": 1
+            },
+            "effect": "Gather 1 Explorer."
+          },
+          {
+            "elements": {
+              "moon": 3,
+              "fire": 2
+            },
+            "effect": "Destroy up to 2 Explorer. 1 Fear per Explorer destroyed."
+          },
+          {
+            "elements": {
+              "moon": 4,
+              "fire": 3,
+              "air": 2
+            },
+            "effect": "3 Damage. 1 Fear per Invaders destroyed by this Damage."
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "shadows-flicker-like-flame/madness",
@@ -475,6 +1955,46 @@
         "emote": "<:TokenFear:852589106918981663>",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/shadows-flicker-like-flame/aspects/foreboding/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "shadows-flicker-like-flame/foreboding/stretch-out-coils-of-foreboding-dread",
+            "name": "Stretch Out Coils of Foreboding Dread",
+            "speed": "fast",
+            "targetType": "land",
+            "range": {
+              "from": "Presence",
+              "distance": 2
+            },
+            "target": "Any",
+            "levels": [
+              {
+                "elements": {
+                  "air": 2
+                },
+                "effect": "Your other Powers may ignore Range when targeting the target land."
+              },
+              {
+                "elements": {
+                  "moon": 1
+                },
+                "effect": "After an Action generates Fear in target land, including from Destroying Towns/Cities: Push up to 1 Explorer per Fear / 1 Town per 2 Fear. (You may mix-and-match.)"
+              },
+              {
+                "elements": {
+                  "fire": 2
+                },
+                "effect": "1 Fear."
+              },
+              {
+                "elements": {
+                  "moon": 2,
+                  "air": 4
+                },
+                "effect": "2 Fear."
+              }
+            ]
+          }
         ]
       },
       {
@@ -513,6 +2033,69 @@
       "https://cdn.callofthedahanways.com/spirits/sharp-fangs-behind-the-leaves/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/sharp-fangs-behind-the-leaves/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "sharp-fangs-behind-the-leaves/ranging-hunt",
+        "name": "Ranging Hunt",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "No Blight",
+        "levels": [
+          {
+            "elements": {
+              "animal": 2
+            },
+            "effect": "You may Gather 1 Beasts."
+          },
+          {
+            "elements": {
+              "plant": 2,
+              "animal": 3
+            },
+            "effect": "1 Damage per Beasts."
+          },
+          {
+            "elements": {
+              "animal": 2
+            },
+            "effect": "You may Push up to 2 Beasts."
+          }
+        ]
+      },
+      {
+        "id": "sharp-fangs-behind-the-leaves/frenzied-assault",
+        "name": "Frenzied Assault",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Beasts",
+        "levels": [
+          {
+            "elements": {
+              "moon": 1,
+              "fire": 1,
+              "animal": 4
+            },
+            "effect": "1 Fear and 2 Damage. Remove 1 Beasts."
+          },
+          {
+            "elements": {
+              "moon": 1,
+              "fire": 2,
+              "animal": 5
+            },
+            "effect": "+1 Fear and +1 Damage."
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "sharp-fangs-behind-the-leaves/encircle",
@@ -520,6 +2103,44 @@
         "emote": "⭕",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/sharp-fangs-behind-the-leaves/aspects/encircle/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "sharp-fangs-behind-the-leaves/encircle/encircle-the-unsuspecting-prey",
+            "name": "Encircle the Unsuspecting Prey",
+            "speed": "slow",
+            "targetType": "land",
+            "range": {
+              "from": "Presence",
+              "distance": 1
+            },
+            "target": "Any",
+            "replaces": "sharp-fangs-behind-the-leaves/ranging-hunt",
+            "levels": [
+              {
+                "elements": {
+                  "plant": 1,
+                  "animal": 2
+                },
+                "effect": "You may Gather 1 Beasts into target or an adjacent land. If you do, 1 Damage in that land."
+              },
+              {
+                "elements": {
+                  "moon": 1,
+                  "animal": 3
+                },
+                "effect": "If at least 2 Beasts are within 1 Range (of target land), 1 Damage."
+              },
+              {
+                "elements": {
+                  "moon": 4,
+                  "plant": 1,
+                  "animal": 4
+                },
+                "effect": "For each adjacent land with Beasts, 1 Damage."
+              }
+            ]
+          }
         ]
       },
       {
@@ -550,6 +2171,68 @@
       "https://cdn.callofthedahanways.com/spirits/shifting-memory-of-ages/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/shifting-memory-of-ages/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "shifting-memory-of-ages/learn-the-invaders-tactics",
+        "name": "Learn the Invaders' Tactics",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Invaders",
+        "levels": [
+          {
+            "elements": {
+              "earth": 2
+            },
+            "effect": "Defend 2."
+          },
+          {
+            "elements": {
+              "air": 1,
+              "earth": 2
+            },
+            "effect": "Instead, Defend 3."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "air": 3,
+              "earth": 4
+            },
+            "effect": "Instead, Defend 2 per card in the Invader discard pile."
+          }
+        ]
+      },
+      {
+        "id": "shifting-memory-of-ages/observe-the-ever-changing-world",
+        "name": "Observe the Ever-Changing World",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "moon": 1
+            },
+            "effect": "Prepare 1 Element Marker."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "air": 1
+            },
+            "effect": "Instead, after each of the next three Actions that change which pieces are in target land, Prepare 1 Element Marker. (You can stack the markers you intend to take here or on the target land so you don't need to ponder on what to take mid-turn. Any Action can trigger Preparing a marker, not just your own.)"
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "shifting-memory-of-ages/intensify",
@@ -565,6 +2248,45 @@
         "emote": "🧑‍🏫",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/shifting-memory-of-ages/aspects/mentor/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "shifting-memory-of-ages/mentor/share-mentorship-and-expertise",
+            "name": "Share Mentorship and Expertise",
+            "speed": "fast",
+            "targetType": "spirit",
+            "target": "Another Spirit",
+            "replaces": "shifting-memory-of-ages/observe-the-ever-changing-world",
+            "levels": [
+              {
+                "elements": {
+                  "air": 1
+                },
+                "effect": "Put a Power Card from your hand or discard into target Spirit's hand."
+              },
+              {
+                "elements": {
+                  "air": 3,
+                  "earth": 2
+                },
+                "effect": "Target Spirit may play that Power Card now by paying its cost."
+              },
+              {
+                "elements": {
+                  "sun": 1,
+                  "air": 4,
+                  "earth": 3
+                },
+                "effect": "Target Spirit may Repeat that Power Card once this turn by paying its cost."
+              },
+              {
+                "elements": {
+                  "air": 1
+                },
+                "effect": "Prepare 1 Element Marker matching an Element on that Power Card. Prepare 1 Element Marker of your choice."
+              }
+            ]
+          }
         ]
       }
     ]
@@ -586,6 +2308,87 @@
     "panel": [
       "https://cdn.callofthedahanways.com/spirits/shroud-of-silent-mist/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/shroud-of-silent-mist/panel-2.jpg"
+    ],
+    "innates": [
+      {
+        "id": "shroud-of-silent-mist/suffocating-shroud",
+        "name": "Suffocating Shroud",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "moon": 1,
+              "air": 2,
+              "water": 1
+            },
+            "effect": "1 Damage."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "air": 3,
+              "water": 2
+            },
+            "effect": "For each adjacent land with your Presence, 1 Damage to a different Invader."
+          },
+          {
+            "elements": {
+              "moon": 4,
+              "air": 4,
+              "water": 3
+            },
+            "effect": "1 Damage."
+          },
+          {
+            "elements": {
+              "moon": 5,
+              "air": 6,
+              "water": 4
+            },
+            "effect": "1 Damage to each Invader."
+          }
+        ]
+      },
+      {
+        "id": "shroud-of-silent-mist/lost-in-the-swirling-haze",
+        "name": "Lost in the Swirling Haze",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "air": 1,
+              "water": 2
+            },
+            "effect": "Push up to 1 Dahan."
+          },
+          {
+            "elements": {
+              "air": 2,
+              "water": 3
+            },
+            "effect": "Push up to 2 Explorer/Dahan."
+          },
+          {
+            "elements": {
+              "air": 3,
+              "water": 4
+            },
+            "effect": "Push up to 2 Explorer/Dahan."
+          }
+        ]
+      }
     ],
     "aspects": [
       {
@@ -616,6 +2419,123 @@
       "https://cdn.callofthedahanways.com/spirits/starlight-seeks-its-form/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/starlight-seeks-its-form/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "starlight-seeks-its-form/air-moves-earth-endures",
+        "name": "Air Moves, Earth Endures",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "air": 3
+            },
+            "effect": "Push up to 2 Explorer or 1 Town."
+          },
+          {
+            "elements": {
+              "earth": 3
+            },
+            "effect": "Defend 5."
+          }
+        ]
+      },
+      {
+        "id": "starlight-seeks-its-form/fire-burns-water-soothes",
+        "name": "Fire Burns, Water Soothes",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "fire": 3
+            },
+            "effect": "1 Fear. 2 Damage."
+          },
+          {
+            "elements": {
+              "water": 3
+            },
+            "effect": "Remove 1 Blight."
+          }
+        ]
+      },
+      {
+        "id": "starlight-seeks-its-form/wood-seeks-growth-humans-seek-freedom",
+        "name": "Wood Seeks Growth, Humans Seek Freedom",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 2
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "plant": 3
+            },
+            "effect": "Choose a Spirit with Presence in target land. They gain a Power Card."
+          },
+          {
+            "elements": {
+              "animal": 3
+            },
+            "effect": "1 Damage per Dahan OR Push up to 3 Dahan."
+          }
+        ]
+      },
+      {
+        "id": "starlight-seeks-its-form/sidereal-guidance",
+        "name": "Sidereal Guidance",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "moon": 2
+            },
+            "effect": "Gather up to 1 Explorer/Dahan."
+          },
+          {
+            "elements": {
+              "moon": 3
+            },
+            "effect": "Instead, Gather up to 3 Explorer."
+          }
+        ]
+      },
+      {
+        "id": "starlight-seeks-its-form/stars-blaze-in-the-daytime-sky",
+        "name": "Stars Blaze in the Daytime Sky",
+        "speed": "slow",
+        "targetType": "spirit",
+        "target": "Yourself",
+        "levels": [
+          {
+            "elements": {
+              "sun": 4
+            },
+            "effect": "3 Fear. Gain 1 Energy. Reclaim up to 1 Power Card from play or your discard pile."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -636,6 +2556,69 @@
       "https://cdn.callofthedahanways.com/spirits/stones-unyielding-defiance/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/stones-unyielding-defiance/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "stones-unyielding-defiance/hold-the-island-fast-with-a-bulwark-of-will",
+        "name": "Hold the Island Fast with a Bulwark of Will",
+        "speed": "fast",
+        "targetType": "spirit",
+        "target": "Yourself",
+        "levels": [
+          {
+            "elements": {
+              "earth": 2
+            },
+            "effect": "When Blight is added to one of your lands, you may pay 2 Energy per Blight to take it from the box instead of the Blight Card. (Handle any cascade separately.)"
+          },
+          {
+            "elements": {
+              "earth": 4
+            },
+            "effect": "The cost is 1 Energy instead of 2."
+          },
+          {
+            "elements": {
+              "earth": 6,
+              "plant": 1
+            },
+            "effect": "When an Event or Blight card directly destroys Presence (yours or others'), you may prevent any number of Presence from being destroyed by paying 1 Energy each. (\"Directly\" means \"not by adding Blight\".)"
+          }
+        ]
+      },
+      {
+        "id": "stones-unyielding-defiance/let-them-break-themselves-against-the-stone",
+        "name": "Let Them Break Themselves Against the Stone",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "note": "(Reminder: Defend reduces the amount of Damage that Invaders deal to a land.)",
+        "levels": [
+          {
+            "elements": {
+              "earth": 3
+            },
+            "effect": "After Invaders deal 1 or more Damage to target land, 2 Damage."
+          },
+          {
+            "elements": {
+              "earth": 5
+            },
+            "effect": "Also deal half of the Damage Invaders did to the land (rounding down)."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "earth": 7
+            },
+            "effect": "Repeat this Power."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -655,6 +2638,66 @@
     "panel": [
       "https://cdn.callofthedahanways.com/spirits/thunderspeaker/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/thunderspeaker/panel-2.jpg"
+    ],
+    "innates": [
+      {
+        "id": "thunderspeaker/gather-the-warriors",
+        "name": "Gather the Warriors",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "air": 4
+            },
+            "effect": "This Power may be Fast."
+          },
+          {
+            "elements": {
+              "animal": 1
+            },
+            "effect": "Gather up to 1 Dahan per Air you have. Push up to 1 Dahan per Sun you have."
+          }
+        ]
+      },
+      {
+        "id": "thunderspeaker/lead-the-furious-assault",
+        "name": "Lead the Furious Assault",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "air": 4
+            },
+            "effect": "This Power may be Fast."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "fire": 1
+            },
+            "effect": "Destroy 1 Town for every 2 Dahan in target land."
+          },
+          {
+            "elements": {
+              "sun": 4,
+              "fire": 3
+            },
+            "effect": "Destroy 1 City for every 3 Dahan in target land."
+          }
+        ]
+      }
     ],
     "aspects": [
       {
@@ -677,7 +2720,37 @@
           "panel": [
             "https://cdn.callofthedahanways.com/spirits/thunderspeaker/aspects/warrior/incarna/panel-1.png"
           ]
-        }
+        },
+        "innates": [
+          {
+            "id": "thunderspeaker/warrior/warrior-spirits-raiding-party",
+            "name": "Warrior-Spirits Raiding Party",
+            "speed": "slow",
+            "targetType": "land",
+            "range": {
+              "from": "Presence",
+              "distance": 0
+            },
+            "target": "Incarna + Dahan",
+            "replaces": "thunderspeaker/lead-the-furious-assault",
+            "levels": [
+              {
+                "elements": {
+                  "sun": 1,
+                  "fire": 2
+                },
+                "effect": "1 Fear if Towns/Cities are present. 1 Damage."
+              },
+              {
+                "elements": {
+                  "sun": 3,
+                  "fire": 3
+                },
+                "effect": "1 Damage per Dahan."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -698,6 +2771,86 @@
     "panel": [
       "https://cdn.callofthedahanways.com/spirits/vengeance-as-a-burning-plague/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/vengeance-as-a-burning-plague/panel-2.jpg"
+    ],
+    "innates": [
+      {
+        "id": "vengeance-as-a-burning-plague/epidemics-run-rampant",
+        "name": "Epidemics Run Rampant",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Disease",
+        "note": "This Power's Damage is dealt (separately) to both Invaders and Dahan.",
+        "levels": [
+          {
+            "elements": {
+              "fire": 1,
+              "animal": 3
+            },
+            "effect": "1 Damage per Disease."
+          },
+          {
+            "elements": {
+              "fire": 2,
+              "water": 1,
+              "animal": 4
+            },
+            "effect": "+1 Damage per Disease."
+          },
+          {
+            "elements": {
+              "fire": 3,
+              "water": 3,
+              "animal": 5
+            },
+            "effect": "+1 Damage per Disease. 1 Fear per Disease(max 5). Remove 1 Disease."
+          }
+        ]
+      },
+      {
+        "id": "vengeance-as-a-burning-plague/savage-revenge",
+        "name": "Savage Revenge",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Town or City",
+        "levels": [
+          {
+            "elements": {
+              "air": 3
+            },
+            "effect": "This Power has +1 Range."
+          },
+          {
+            "elements": {
+              "fire": 3,
+              "animal": 1
+            },
+            "effect": "1 Damage."
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "animal": 2
+            },
+            "effect": "+2 Damage."
+          },
+          {
+            "elements": {
+              "fire": 5,
+              "air": 2,
+              "animal": 2
+            },
+            "effect": "+3 Damage."
+          }
+        ]
+      }
     ],
     "aspects": []
   },
@@ -720,6 +2873,41 @@
       "https://cdn.callofthedahanways.com/spirits/vital-strength-of-the-earth/panel-2.jpg"
     ],
     "powerProgression": "https://cdn.callofthedahanways.com/spirits/vital-strength-of-the-earth/power-progression.jpg",
+    "innates": [
+      {
+        "id": "vital-strength-of-the-earth/gift-of-strength",
+        "name": "Gift of Strength",
+        "speed": "fast",
+        "targetType": "spirit",
+        "target": "Any Spirit",
+        "levels": [
+          {
+            "elements": {
+              "sun": 1,
+              "earth": 2,
+              "plant": 2
+            },
+            "effect": "Once this turn, Target Spirit may Repeat 1 Power Card with Energy cost of 1 or less."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "earth": 3,
+              "plant": 2
+            },
+            "effect": "Instead, the Energy cost limit is 3 or less."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "earth": 4,
+              "plant": 3
+            },
+            "effect": "Instead, the Energy cost limit is 6 or less."
+          }
+        ]
+      }
+    ],
     "aspects": [
       {
         "id": "vital-strength-of-the-earth/might",
@@ -727,6 +2915,44 @@
         "emote": "💪",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/vital-strength-of-the-earth/aspects/might/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "vital-strength-of-the-earth/might/earth-moves-with-vigor-and-might",
+            "name": "Earth Moves with Vigor and Might",
+            "speed": "fast",
+            "targetType": "spirit",
+            "target": "Yourself",
+            "levels": [
+              {
+                "elements": {
+                  "plant": 1
+                },
+                "effect": "You may play an additional Power Card by paying 1 Energy plus its cost. (Its Elements apply for the rest of this Innate Power's thresholds.)"
+              },
+              {
+                "elements": {
+                  "sun": 1,
+                  "earth": 2
+                },
+                "effect": "You do +1 Damage with each Damage-dealing Power you use this turn."
+              },
+              {
+                "elements": {
+                  "earth": 3,
+                  "plant": 2
+                },
+                "effect": "You do +1 Damage with each Damage-dealing Power you use this turn."
+              },
+              {
+                "elements": {
+                  "sun": 1,
+                  "plant": 3
+                },
+                "effect": "Gain a Power Card."
+              }
+            ]
+          }
         ]
       },
       {
@@ -743,6 +2969,43 @@
         "emote": "<:TokenVitality:1136437572822892544>",
         "panel": [
           "https://cdn.callofthedahanways.com/spirits/vital-strength-of-the-earth/aspects/nourishing/panel-1.jpg"
+        ],
+        "innates": [
+          {
+            "id": "vital-strength-of-the-earth/nourishing/imbue-with-nourishing-vitality",
+            "name": "Imbue with Nourishing Vitality",
+            "speed": "fast",
+            "targetType": "land",
+            "range": {
+              "from": "Sacred Site",
+              "distance": 1
+            },
+            "target": "No Blight",
+            "levels": [
+              {
+                "elements": {
+                  "water": 1,
+                  "plant": 1
+                },
+                "effect": "Gather up to 1 Dahan."
+              },
+              {
+                "elements": {
+                  "water": 1,
+                  "plant": 2
+                },
+                "effect": "Add 1 Vitality."
+              },
+              {
+                "elements": {
+                  "water": 1,
+                  "earth": 1,
+                  "plant": 2
+                },
+                "effect": "Each Dahan has +2 Health while in target land. If target land has at least 2 Dahan, Add 1 Dahan."
+              }
+            ]
+          }
         ]
       }
     ]
@@ -765,6 +3028,95 @@
       "https://cdn.callofthedahanways.com/spirits/volcano-looming-high/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/volcano-looming-high/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "volcano-looming-high/explosive-eruption",
+        "name": "Explosive Eruption",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "note": "Destroy X (1 or more) of your Presence in target land; Destroyed Presence checks how many you destroyed. This Power does Damage (separately and equally) to both Invaders and Dahan. Ranges below can't be increased.",
+        "levels": [
+          {
+            "elements": {
+              "fire": 2,
+              "earth": 2
+            },
+            "requirement": "Destroy 2 Presence",
+            "effect": "In one land within 1 Range, X Damage."
+          },
+          {
+            "elements": {
+              "fire": 3,
+              "earth": 3
+            },
+            "requirement": "Destroy 4 Presence",
+            "effect": "Generate X Fear."
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "air": 2,
+              "earth": 4
+            },
+            "requirement": "Destroy 6 Presence",
+            "effect": "In each land within 1 Range, 4 Damage. Add 1 Blight to target land; doing so does not Destroy your Presence."
+          },
+          {
+            "elements": {
+              "fire": 5,
+              "air": 3,
+              "earth": 5
+            },
+            "requirement": "Destroy 10 Presence",
+            "effect": "In each land within 2 Range, +4 Damage. In each land adjacent to the target, add 1 Blight if it doesn't have any."
+          }
+        ]
+      },
+      {
+        "id": "volcano-looming-high/powered-by-the-furnace-of-the-earth",
+        "name": "Powered by the Furnace of the Earth",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "earth": 3
+            },
+            "effect": "Add 1 of your destroyed Presence."
+          },
+          {
+            "elements": {
+              "fire": 3
+            },
+            "requirement": "Pay 2 Energy",
+            "effect": "Gain a Power Card."
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "earth": 4
+            },
+            "effect": "Move up to 2 of your Presence from other lands to target land."
+          },
+          {
+            "elements": {
+              "fire": 5
+            },
+            "effect": "Return up to 2 of your destroyed Presence to your Presence tracks."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -786,6 +3138,52 @@
       "https://cdn.callofthedahanways.com/spirits/fathomless-mud-of-the-swamp/panel-2.jpg"
     ],
     "powerProgression": "https://cdn.callofthedahanways.com/spirits/fathomless-mud-of-the-swamp/power-progression.jpg",
+    "innates": [
+      {
+        "id": "fathomless-mud-of-the-swamp/spreading-and-dreadful-mire",
+        "name": "Spreading and Dreadful Mire",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 1
+        },
+        "target": "Invaders",
+        "levels": [
+          {
+            "elements": {
+              "water": 1
+            },
+            "effect": "Move 1 Presence from the origin Sacred Siteto target land. (This is required.)"
+          },
+          {
+            "elements": {
+              "moon": 1,
+              "water": 2,
+              "earth": 1
+            },
+            "effect": "1 Fear. 1 Damage. Push 1 Dahan."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "water": 3,
+              "earth": 2
+            },
+            "effect": "1 Fear. 1 Damage. Push 1 Dahan."
+          },
+          {
+            "elements": {
+              "moon": 3,
+              "water": 4,
+              "earth": 3,
+              "plant": 2
+            },
+            "effect": "2 Damage."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -807,6 +3205,52 @@
       "https://cdn.callofthedahanways.com/spirits/devouring-teeth-lurk-underfoot/panel-2.jpg"
     ],
     "powerProgression": "https://cdn.callofthedahanways.com/spirits/devouring-teeth-lurk-underfoot/power-progression.jpg",
+    "innates": [
+      {
+        "id": "devouring-teeth-lurk-underfoot/death-approaches-from-beneath-the-surface",
+        "name": "Death Approaches from Beneath the Surface",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Invaders",
+        "levels": [
+          {
+            "elements": {
+              "fire": 1,
+              "animal": 1
+            },
+            "effect": "If you don't have Presence in target land, Gather 1 of your Presence. (This is required.)"
+          },
+          {
+            "elements": {
+              "fire": 2,
+              "earth": 1,
+              "animal": 2
+            },
+            "effect": "1 Damage. (+1 for your \"Territorial Aggression\" Special Rule)"
+          },
+          {
+            "elements": {
+              "fire": 3,
+              "earth": 1,
+              "animal": 3
+            },
+            "effect": "2 Damage."
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "earth": 2,
+              "animal": 5
+            },
+            "effect": "2 Fear. 4 Damage."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -828,6 +3272,51 @@
       "https://cdn.callofthedahanways.com/spirits/eyes-watch-from-the-trees/panel-2.jpg"
     ],
     "powerProgression": "https://cdn.callofthedahanways.com/spirits/eyes-watch-from-the-trees/power-progression.jpg",
+    "innates": [
+      {
+        "id": "eyes-watch-from-the-trees/mischief-and-sabotage",
+        "name": "Mischief and Sabotage",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 1
+        },
+        "target": "Invaders",
+        "levels": [
+          {
+            "elements": {
+              "moon": 1,
+              "plant": 2
+            },
+            "effect": "1 Fear and Defend 2."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "plant": 3
+            },
+            "effect": "Instead, 1 Fear and Defend 4."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "air": 2,
+              "plant": 4
+            },
+            "effect": "Instead, 3 Fear and Defend 6."
+          },
+          {
+            "elements": {
+              "moon": 3,
+              "air": 3,
+              "plant": 5
+            },
+            "effect": "Instead, 5 Fear and Defend 12."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -849,6 +3338,51 @@
       "https://cdn.callofthedahanways.com/spirits/rising-heat-of-stone-and-sand/panel-2.jpg"
     ],
     "powerProgression": "https://cdn.callofthedahanways.com/spirits/rising-heat-of-stone-and-sand/power-progression.jpg",
+    "innates": [
+      {
+        "id": "rising-heat-of-stone-and-sand/scorch-with-waves-of-heat",
+        "name": "Scorch with Waves of Heat",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "fire": 2,
+              "air": 2
+            },
+            "effect": "2 Damage to Explorer only."
+          },
+          {
+            "elements": {
+              "fire": 3,
+              "earth": 2
+            },
+            "effect": "2 Damage."
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "air": 1,
+              "earth": 3
+            },
+            "effect": "2 Damage."
+          },
+          {
+            "elements": {
+              "fire": 5,
+              "air": 2,
+              "earth": 3
+            },
+            "effect": "1 Damage to each Invader."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -870,6 +3404,49 @@
       "https://cdn.callofthedahanways.com/spirits/sun-bright-whirlwind/panel-2.jpg"
     ],
     "powerProgression": "https://cdn.callofthedahanways.com/spirits/sun-bright-whirlwind/power-progression.jpg",
+    "innates": [
+      {
+        "id": "sun-bright-whirlwind/violent-windstorms",
+        "name": "Violent Windstorms",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "sun": 1,
+              "air": 2
+            },
+            "effect": "Push up to 1 Explorer."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "air": 3
+            },
+            "effect": "1 Fear. Push up to 2 Explorer/Town."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "air": 4
+            },
+            "effect": "For each Invader Pushed by this Power, 1 Damage in the land it was Pushed to."
+          },
+          {
+            "elements": {
+              "sun": 3,
+              "air": 5
+            },
+            "effect": "4 Damage (in target land)."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -905,6 +3482,82 @@
         "https://cdn.callofthedahanways.com/spirits/breath-of-darkness-down-your-spine/incarna/panel-2.png"
       ]
     },
+    "innates": [
+      {
+        "id": "breath-of-darkness-down-your-spine/leave-a-trail-of-deathly-silence",
+        "name": "Leave a Trail of Deathly Silence",
+        "speed": "fast",
+        "targetType": "spirit",
+        "target": "Yourself",
+        "levels": [
+          {
+            "elements": {
+              "moon": 2,
+              "animal": 1
+            },
+            "effect": "1 Damage at Breath of Darkness Down Your Spine. You may Push Breath of Darkness Down Your Spine."
+          },
+          {
+            "elements": {
+              "moon": 3,
+              "air": 1,
+              "animal": 1
+            },
+            "effect": "1 Damage at Breath of Darkness Down Your Spine. You may Push Breath of Darkness Down Your Spine."
+          },
+          {
+            "elements": {
+              "moon": 4,
+              "air": 2,
+              "animal": 2
+            },
+            "effect": "1 Damage at Breath of Darkness Down Your Spine. You may Push Breath of Darkness Down Your Spine."
+          },
+          {
+            "elements": {
+              "moon": 5,
+              "air": 2,
+              "animal": 3
+            },
+            "effect": "Move Breath of Darkness Down Your Spine to Endless Dark. It Brings 1 Invader (from its land)."
+          }
+        ]
+      },
+      {
+        "id": "breath-of-darkness-down-your-spine/lost-in-the-endless-dark",
+        "name": "Lost in the Endless Dark",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Endless Dark",
+        "levels": [
+          {
+            "elements": {
+              "moon": 2,
+              "air": 1
+            },
+            "effect": "1 Fear per Invader (max. 4). Downgrade up to 1 Invader. (Downgrading Removes Explorer.)"
+          },
+          {
+            "elements": {
+              "moon": 4,
+              "air": 3
+            },
+            "effect": "1 Fear per Invader (max. 4). Downgrade any number of Invaders."
+          },
+          {
+            "elements": {
+              "moon": 3,
+              "animal": 2
+            },
+            "effect": "Add 1 Beasts."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -926,6 +3579,82 @@
     "panel": [
       "https://cdn.callofthedahanways.com/spirits/dances-up-earthquakes/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/dances-up-earthquakes/panel-2.jpg"
+    ],
+    "innates": [
+      {
+        "id": "dances-up-earthquakes/land-creaks-with-tension",
+        "name": "Land Creaks with Tension",
+        "speed": "fast",
+        "targetType": "spirit",
+        "target": "Yourself",
+        "levels": [
+          {
+            "elements": {
+              "earth": 1
+            },
+            "effect": "If you have at least 1 Impending, Add 1 Quake in one of your lands."
+          },
+          {
+            "elements": {
+              "moon": 1,
+              "earth": 1
+            },
+            "effect": "In one of your lands, Defend 1 per Impending(max. 3)."
+          },
+          {
+            "elements": {
+              "moon": 1,
+              "earth": 2
+            },
+            "effect": "If you have at least 3 Impending, Add 1 Quake in one of your lands."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "earth": 3
+            },
+            "effect": "In one of your lands, Defend 1 per Impending(max. 3)."
+          }
+        ]
+      },
+      {
+        "id": "dances-up-earthquakes/earth-shudders-buildings-fall",
+        "name": "Earth Shudders, Buildings Fall",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Quake",
+        "note": "Power Card is the # of Power Cards you have in play.",
+        "levels": [
+          {
+            "elements": {
+              "fire": 2,
+              "earth": 3
+            },
+            "requirement": "3 Cards in Play",
+            "effect": "2 Damage per Quake, to Town/City only."
+          },
+          {
+            "elements": {
+              "fire": 3,
+              "earth": 4
+            },
+            "requirement": "5 Cards in Play",
+            "effect": "1 Fear. In any number of lands with Quake: 2 Damage per Quake, to Town/City only. Remove 1 Quake."
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "earth": 5
+            },
+            "requirement": "7 Cards in Play",
+            "effect": "2 Fear. In each land where you removed Quake: 1 Damage to each Invader."
+          }
+        ]
+      }
     ],
     "aspects": []
   },
@@ -954,6 +3683,53 @@
         "https://cdn.callofthedahanways.com/spirits/ember-eyed-behemoth/incarna/panel-2.png"
       ]
     },
+    "innates": [
+      {
+        "id": "ember-eyed-behemoth/smash-stomp-and-flatten",
+        "name": "Smash, Stomp, and Flatten",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 0
+        },
+        "target": "Incarna",
+        "note": "If Ember-Eyed Behemoth is Empowered, you may Repeat this Power once each turn. (You may take other Actions before Repeating, including The Behemoth Rises.)",
+        "levels": [
+          {
+            "elements": {
+              "fire": 2,
+              "earth": 1
+            },
+            "effect": "2 Damage."
+          },
+          {
+            "elements": {
+              "fire": 3,
+              "earth": 1,
+              "plant": 1
+            },
+            "effect": "1 Damage. Push 1 Dahan."
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "earth": 2,
+              "plant": 1
+            },
+            "effect": "1 Fear. 1 Damage."
+          },
+          {
+            "elements": {
+              "fire": 5,
+              "earth": 2,
+              "plant": 2
+            },
+            "effect": "2 Damage. 2 Damage to Dahan."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -974,6 +3750,80 @@
       "https://cdn.callofthedahanways.com/spirits/hearth-vigil/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/hearth-vigil/panel-2.jpg"
     ],
+    "innates": [
+      {
+        "id": "hearth-vigil/warn-of-impending-conflict",
+        "name": "Warn of Impending Conflict",
+        "speed": "fast",
+        "targetType": "spirit",
+        "target": "Yourself",
+        "levels": [
+          {
+            "elements": {
+              "sun": 2,
+              "earth": 1
+            },
+            "effect": "In one of your lands, 1 Dahan deals Damage before Invaders during Ravages. (Choose a land when Invaders Ravage there.)"
+          },
+          {
+            "elements": {
+              "sun": 3,
+              "earth": 1
+            },
+            "effect": "In that land, another Dahan deals Damage before Invaders during Ravages"
+          },
+          {
+            "elements": {
+              "sun": 4,
+              "earth": 2
+            },
+            "effect": "In that land, all Dahan deal Damage before Invaders during Ravages."
+          },
+          {
+            "elements": {
+              "sun": 5,
+              "earth": 3
+            },
+            "effect": "Instead, all Dahan in all of your lands deal Damage before Invaders during Ravages."
+          }
+        ]
+      },
+      {
+        "id": "hearth-vigil/keep-watch-for-new-incursions",
+        "name": "Keep Watch for New Incursions",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site + Dahan",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "animal": 1
+            },
+            "effect": "Gather up to 2 Dahan, from your lands only."
+          },
+          {
+            "elements": {
+              "sun": 1,
+              "air": 2,
+              "animal": 3
+            },
+            "effect": "Once this turn after Invaders are added or moved into target land, 1 Damage per Dahan in target land, to those added/moved Invaders only."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "air": 3,
+              "animal": 4
+            },
+            "effect": "Repeat this Power."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -993,6 +3843,88 @@
     "panel": [
       "https://cdn.callofthedahanways.com/spirits/relentless-gaze-of-the-sun/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/relentless-gaze-of-the-sun/panel-2.jpg"
+    ],
+    "innates": [
+      {
+        "id": "relentless-gaze-of-the-sun/scorching-convergence",
+        "name": "Scorching Convergence",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "sun": 2
+            },
+            "effect": "Move all of your Presence from origin land directly to target land. 1 Damage, to Town/City only."
+          },
+          {
+            "elements": {
+              "sun": 3,
+              "fire": 1
+            },
+            "effect": "3 Damage to Invaders. 3 Damage to Dahan. Add 1 Blight without cascading."
+          },
+          {
+            "elements": {
+              "sun": 4,
+              "fire": 2,
+              "air": 1
+            },
+            "effect": "3 Fearif this Power destroyed any Invaders."
+          },
+          {
+            "elements": {
+              "sun": 5,
+              "fire": 3,
+              "air": 2
+            },
+            "effect": "1 Damage per remaining Presence of yours in target land."
+          }
+        ]
+      },
+      {
+        "id": "relentless-gaze-of-the-sun/consider-a-harmonious-nature",
+        "name": "Consider a Harmonious Nature",
+        "speed": "fast",
+        "targetType": "spirit",
+        "target": "Yourself",
+        "levels": [
+          {
+            "elements": {
+              "sun": 3,
+              "moon": 1
+            },
+            "effect": "When your Powers would Add Blight, you may Destroy 1 Presence instead (there or elsewhere)."
+          },
+          {
+            "elements": {
+              "sun": 3,
+              "water": 1
+            },
+            "effect": "Your Powers don't damage or destroy Dahan."
+          },
+          {
+            "elements": {
+              "sun": 3,
+              "plant": 1
+            },
+            "effect": "Choose another Spirit. They Add 1 Destroyed Presence to one of your lands."
+          },
+          {
+            "elements": {
+              "sun": 3,
+              "water": 1,
+              "plant": 1
+            },
+            "effect": "Give up to 3 of your Energy to the chosen Spirit."
+          }
+        ]
+      }
     ],
     "aspects": []
   },
@@ -1021,6 +3953,89 @@
         "https://cdn.callofthedahanways.com/spirits/towering-roots-of-the-jungle/incarna/panel-2.png"
       ]
     },
+    "innates": [
+      {
+        "id": "towering-roots-of-the-jungle/shelter-under-towering-branches",
+        "name": "Shelter Under Towering Branches",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 0
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "sun": 1,
+              "plant": 1
+            },
+            "effect": "Gather up to 1 Dahan."
+          },
+          {
+            "elements": {
+              "sun": 1,
+              "earth": 1,
+              "plant": 2
+            },
+            "effect": "Gather up to 1 Explorer."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "earth": 1,
+              "plant": 3
+            },
+            "effect": "Gather up to 1 Town."
+          },
+          {
+            "elements": {
+              "sun": 3,
+              "earth": 2,
+              "plant": 4
+            },
+            "effect": "Gather up to 1 City."
+          }
+        ]
+      },
+      {
+        "id": "towering-roots-of-the-jungle/revoke-sanctuary-and-cast-out",
+        "name": "Revoke Sanctuary and Cast Out",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 0
+        },
+        "target": "Incarna + Invaders",
+        "levels": [
+          {
+            "elements": {
+              "sun": 1,
+              "moon": 1,
+              "plant": 2
+            },
+            "effect": "1 Fear. Remove 1 Explorer/Town."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "moon": 1,
+              "plant": 3
+            },
+            "effect": "1 Fear. Remove 1 Explorer/Town."
+          },
+          {
+            "elements": {
+              "sun": 2,
+              "moon": 2,
+              "plant": 4
+            },
+            "effect": "1 Fear. Remove 1 Invader."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -1048,6 +4063,80 @@
         "https://cdn.callofthedahanways.com/spirits/wandering-voice-keens-delirium/incarna/panel-2.png"
       ]
     },
+    "innates": [
+      {
+        "id": "wandering-voice-keens-delirium/inscrutable-journeying",
+        "name": "Inscrutable Journeying",
+        "speed": "fast",
+        "targetType": "spirit",
+        "target": "Yourself",
+        "note": "(Each time you move Wandering Voice Keens Delirium into a land with Invaders, Spread Tumult and Delusion adds 1 Strife.)",
+        "levels": [
+          {
+            "elements": {
+              "air": 1
+            },
+            "effect": "You may Push Wandering Voice Keens Delirium."
+          },
+          {
+            "elements": {
+              "air": 3
+            },
+            "effect": "You may Push Wandering Voice Keens Delirium."
+          },
+          {
+            "elements": {
+              "air": 5
+            },
+            "effect": "You may Push Wandering Voice Keens Delirium."
+          },
+          {
+            "elements": {
+              "moon": 2,
+              "fire": 1,
+              "air": 4,
+              "plant": 1
+            },
+            "effect": "Empower Wandering Voice Keens Delirium."
+          }
+        ]
+      },
+      {
+        "id": "wandering-voice-keens-delirium/mind-shattering-song",
+        "name": "Mind-Shattering Song",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Sacred Site",
+          "distance": 1
+        },
+        "target": "Strife",
+        "levels": [
+          {
+            "elements": {
+              "moon": 1,
+              "air": 2
+            },
+            "effect": "1 Fear per Moon you have."
+          },
+          {
+            "elements": {
+              "sun": 1,
+              "air": 2
+            },
+            "effect": "1 Damage per Sun you have, to Invaders with Strife only."
+          },
+          {
+            "elements": {
+              "sun": 1,
+              "moon": 1,
+              "air": 4
+            },
+            "effect": "For each Sun Moon pair you have, Destroy 1 Invader with Strife."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -1112,6 +4201,160 @@
         ]
       }
     ],
+    "innates": [
+      {
+        "id": "wounded-waters-bleeding/swirl-and-spill",
+        "name": "Swirl and Spill",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "water": 2
+            },
+            "effect": "Push up to 2 Explorer/Dahan/Blight."
+          },
+          {
+            "elements": {
+              "water": 3,
+              "animal": 1
+            },
+            "effect": "1 Fear. Push up to 2 Town/Presence/Beasts."
+          },
+          {
+            "elements": {
+              "water": 5,
+              "plant": 2,
+              "animal": 2
+            },
+            "effect": "In one land pushed into, Downgrade all Town and all City."
+          }
+        ]
+      },
+      {
+        "id": "wounded-waters-bleeding/sanguinary-taint",
+        "name": "Sanguinary Taint",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "animal": 2
+            },
+            "effect": "1 Fear. 1 Damage. Push 1 Dahan."
+          },
+          {
+            "elements": {
+              "water": 1,
+              "animal": 3
+            },
+            "effect": "1 Damage. Add 1 Beasts."
+          },
+          {
+            "elements": {
+              "fire": 2,
+              "water": 2,
+              "animal": 5
+            },
+            "effect": "1 Fear. 4 Damage. Add 1 Disease."
+          }
+        ]
+      },
+      {
+        "id": "wounded-waters-bleeding/call-to-a-fastness-of-renewal",
+        "name": "Call to a Fastness of Renewal",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "replaces": "wounded-waters-bleeding/sanguinary-taint",
+        "levels": [
+          {
+            "elements": {
+              "water": 1
+            },
+            "effect": "Gather up to 2 Dahan."
+          },
+          {
+            "elements": {
+              "water": 2,
+              "plant": 1
+            },
+            "effect": "Defend 3 or Downgrade 1 Invader."
+          },
+          {
+            "elements": {
+              "water": 3,
+              "plant": 1
+            },
+            "effect": "Add 1 Beasts."
+          },
+          {
+            "elements": {
+              "sun": 1,
+              "water": 4,
+              "plant": 2
+            },
+            "effect": "If at least 2 Dahan are present, Replace 1 Invader with 1 Dahan"
+          }
+        ]
+      },
+      {
+        "id": "wounded-waters-bleeding/afflict-with-bloodthirst",
+        "name": "Afflict with Bloodthirst",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "replaces": "wounded-waters-bleeding/swirl-and-spill",
+        "levels": [
+          {
+            "elements": {
+              "animal": 1
+            },
+            "effect": "Gather 1 Beasts."
+          },
+          {
+            "elements": {
+              "fire": 1,
+              "animal": 3
+            },
+            "effect": "2 Fear if Invaders are present."
+          },
+          {
+            "elements": {
+              "sun": 1,
+              "fire": 2,
+              "animal": 4
+            },
+            "effect": "1 Explorer and 1 Town/Dahan do Damage, to other Invaders only."
+          },
+          {
+            "elements": {
+              "fire": 1,
+              "animal": 2
+            },
+            "effect": "For each Beasts: Push 1 Explorer and 1 Town/Dahan."
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -1146,6 +4389,179 @@
         "https://cdn.callofthedahanways.com/spirits/covets-gleaming-shards-of-earth/incarna/panel-1.png"
       ]
     },
+    "innates": [
+      {
+        "id": "covets-gleaming-shards-of-earth/scent-of-shining-earth",
+        "name": "Scent of Shining Earth",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Town or City",
+        "levels": [
+          {
+            "elements": {
+              "earth": 1
+            },
+            "effect": "Find Metal in a Town or City"
+          },
+          {
+            "elements": {
+              "fire": 2,
+              "earth": 2
+            },
+            "effect": "Add 1 more metal to a city"
+          },
+          {
+            "elements": {
+              "air": 2,
+              "earth": 3
+            },
+            "effect": "Find Metal in a Town"
+          },
+          {
+            "elements": {
+              "earth": 4
+            },
+            "effect": "Repeat this power in a different land"
+          }
+        ]
+      },
+      {
+        "id": "covets-gleaming-shards-of-earth/threats-demands-and-intimidation",
+        "name": "Threats, Demands, and Intimidation",
+        "speed": "fast",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Town or City",
+        "levels": [
+          {
+            "elements": {
+              "sun": 2,
+              "earth": 2
+            },
+            "effect": "You may push or gather a Dahan"
+          },
+          {
+            "elements": {
+              "earth": 2,
+              "animal": 2
+            },
+            "effect": "An Invader does not participate in Ravage"
+          }
+        ]
+      },
+      {
+        "id": "covets-gleaming-shards-of-earth/violent-outburst",
+        "name": "Violent Outburst",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Incarna",
+          "distance": 1
+        },
+        "target": "Invaders",
+        "levels": [
+          {
+            "elements": {
+              "fire": 2
+            },
+            "effect": "1 Damage"
+          },
+          {
+            "elements": {
+              "fire": 3,
+              "earth": 2,
+              "animal": 2
+            },
+            "effect": "1 Damage, 1 Fear"
+          },
+          {
+            "elements": {
+              "fire": 4,
+              "earth": 3,
+              "animal": 3
+            },
+            "effect": "2 Damage 1 Fear"
+          }
+        ]
+      },
+      {
+        "id": "covets-gleaming-shards-of-earth/harrowing-gaze",
+        "name": "Harrowing Gaze",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Incarna",
+          "distance": 1
+        },
+        "target": "Invaders",
+        "levels": [
+          {
+            "elements": {
+              "air": 2
+            },
+            "effect": "You may Push 1 Explorer or Town"
+          },
+          {
+            "elements": {
+              "air": 3,
+              "earth": 2,
+              "animal": 2
+            },
+            "effect": "You may Push 1 Explorer or Town, 1 Fear"
+          },
+          {
+            "elements": {
+              "air": 4,
+              "earth": 3,
+              "animal": 3
+            },
+            "effect": "Push up to 2 Explorer or Town, 1 fear"
+          }
+        ]
+      },
+      {
+        "id": "covets-gleaming-shards-of-earth/imposing-demands",
+        "name": "Imposing Demands",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Incarna",
+          "distance": 1
+        },
+        "target": "Invaders",
+        "levels": [
+          {
+            "elements": {
+              "sun": 2
+            },
+            "effect": "2 fear"
+          },
+          {
+            "elements": {
+              "sun": 3,
+              "earth": 2,
+              "animal": 2
+            },
+            "effect": "Find metal in a Town or City, 2 Fear."
+          },
+          {
+            "elements": {
+              "sun": 4,
+              "earth": 3,
+              "animal": 3
+            },
+            "effect": "2 Damage, push up to 2 Explorer"
+          }
+        ]
+      }
+    ],
     "aspects": []
   },
   {
@@ -1165,6 +4581,103 @@
     "panel": [
       "https://cdn.callofthedahanways.com/spirits/spreading-rot-renews-the-earth/panel-1.jpg",
       "https://cdn.callofthedahanways.com/spirits/spreading-rot-renews-the-earth/panel-2.jpg"
+    ],
+    "innates": [
+      {
+        "id": "spreading-rot-renews-the-earth/nourish-lichen-vines-and-trees",
+        "name": "Nourish Lichen, Vines and Trees",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Any",
+        "levels": [
+          {
+            "elements": {
+              "moon": 1,
+              "water": 1,
+              "plant": 2
+            },
+            "effect": "Gain 1 Rotper Moon(max 4)."
+          },
+          {
+            "elements": {
+              "earth": 1,
+              "plant": 2
+            },
+            "requirement": "Pay 3 Rot",
+            "effect": "If no Town/City are present, Remove 1 Blight."
+          },
+          {
+            "elements": {
+              "plant": 3
+            },
+            "requirement": "Pay 1 Rot",
+            "effect": "Add 1 Wilds."
+          },
+          {
+            "elements": {
+              "water": 2,
+              "earth": 2,
+              "plant": 4
+            },
+            "effect": "Remove 1 Blight."
+          }
+        ]
+      },
+      {
+        "id": "spreading-rot-renews-the-earth/spread-choking-death",
+        "name": "Spread Choking Death",
+        "speed": "slow",
+        "targetType": "land",
+        "range": {
+          "from": "Presence",
+          "distance": 1
+        },
+        "target": "Wilds or Disease",
+        "levels": [
+          {
+            "elements": {
+              "moon": 2,
+              "water": 3,
+              "animal": 1
+            },
+            "requirement": "Pay 2 Rot",
+            "effect": "Add 1 Disease."
+          },
+          {
+            "elements": {
+              "moon": 1,
+              "water": 3,
+              "plant": 1
+            },
+            "effect": "1 Damage. Push 2 Dahan."
+          },
+          {
+            "elements": {
+              "moon": 1,
+              "water": 2
+            },
+            "effect": "1 Fear."
+          },
+          {
+            "elements": {
+              "water": 2
+            },
+            "effect": "Push up to 3 Wilds/Disease."
+          },
+          {
+            "elements": {
+              "water": 4,
+              "plant": 3
+            },
+            "requirement": "Pay 4 Rot",
+            "effect": "Repeat this Power."
+          }
+        ]
+      }
     ],
     "aspects": []
   }

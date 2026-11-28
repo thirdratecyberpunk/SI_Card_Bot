@@ -38,6 +38,7 @@ const fearDeck = require("../commands/fearDeck.js");
 const healing = require("../commands/healing.js");
 const help = require("../commands/help.js");
 const incarna = require("../commands/incarna.js");
+const innate = require("../commands/innate.js");
 const major = require("../commands/major.js");
 const minor = require("../commands/minor.js");
 const power = require("../commands/power.js");
@@ -469,6 +470,75 @@ describe("incarna", () => {
     expect(msg.channel.send).toHaveBeenCalledWith(
       "https://cdn.callofthedahanways.com/spirits/covets-gleaming-shards-of-earth/incarna/panel-1.png",
     );
+  });
+});
+
+describe("innate", () => {
+  const { innates } = require("../commands/spiritNames.js");
+
+  it("returns a spirit's innate as a JSON code block", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, ["Thundering", "Destruction"]);
+    const sent = msg.channel.send.mock.calls[0][0];
+    expect(sent).toMatch(/^```json\n[\s\S]*\n```$/);
+    const shown = JSON.parse(sent.slice("```json\n".length, -"\n```".length));
+    expect(shown).toMatchObject({
+      name: "Thundering Destruction",
+      spirit: "Lightning's Swift Strike",
+      speed: "slow",
+      range: { from: "Sacred Site", distance: 1 },
+      targetType: "land",
+      target: "Any",
+    });
+    expect(shown.levels).toHaveLength(4);
+    expect(shown.levels[0]).toEqual({
+      elements: { fire: 3, air: 2 },
+      effect: "Destroy 1 Town.",
+    });
+  });
+
+  it("names the aspect and the innate it replaces", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, ["Lightning-Torn", "Skies"]);
+    const sent = msg.channel.send.mock.calls[0][0];
+    expect(sent).toContain('"aspect": "Pandemonium"');
+    expect(sent).toContain('"replaces": "Thundering Destruction"');
+  });
+
+  it("finds the closest innate for a partial or misspelt name", () => {
+    expect(innate.findInnate("lets see").name).toBe("Let's See What Happens");
+    expect(innate.findInnate("thundring").name).toBe("Thundering Destruction");
+    expect(innate.findInnate("storm wind").name).toBe(
+      "Exaltation of the Storm-Wind",
+    );
+  });
+
+  it("says so when nothing is close", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, ["xyzzy"]);
+    expect(msg.channel.send).toHaveBeenCalledWith(
+      expect.stringContaining('No innate power matches "xyzzy"'),
+    );
+  });
+
+  it("shows usage when given no args", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, []);
+    expect(msg.channel.send).toHaveBeenCalledWith(
+      expect.stringContaining("Usage: /innate"),
+    );
+  });
+
+  it("fits every innate in one Discord message", () => {
+    for (const each of innates) {
+      expect(innate.formatInnate(each).length).toBeLessThanOrEqual(2000);
+    }
+  });
+
+  it("finds every innate by its own name", () => {
+    for (const each of innates) {
+      expect(innate.findInnate(each.name).id).toBe(each.id);
+    }
   });
 });
 

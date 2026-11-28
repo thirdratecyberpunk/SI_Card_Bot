@@ -74,6 +74,45 @@ describe("data/spirits.json", () => {
     }
   });
 
+  describe("innates", () => {
+    const owned = spirits.flatMap((spirit) =>
+      [spirit, ...spirit.aspects].flatMap((owner) =>
+        (owner.innates ?? []).map((innate) => ({ spirit, owner, innate })),
+      ),
+    );
+
+    it("has innates", () => {
+      expect(owned.length).toBeGreaterThan(0);
+    });
+
+    it("has no duplicate innate ids", () => {
+      expect(duplicatesIn(owned.map(({ innate }) => innate.id))).toEqual([]);
+    });
+
+    it("scopes innate ids under their spirit's or aspect's id", () => {
+      for (const { owner, innate } of owned) {
+        expect(innate.id.startsWith(`${owner.id}/`)).toBe(true);
+      }
+    });
+
+    it("gives land-targeting innates a range and spirit-targeting ones none", () => {
+      for (const { innate } of owned) {
+        expect([innate.id, "range" in innate]).toEqual([
+          innate.id,
+          innate.targetType === "land",
+        ]);
+      }
+    });
+
+    it("only replaces an innate of the same spirit", () => {
+      for (const { spirit, innate } of owned) {
+        if (!innate.replaces) continue;
+        const own = (spirit.innates ?? []).map((other) => other.id);
+        expect(own).toContain(innate.replaces);
+      }
+    });
+  });
+
   it("gives every unique card to exactly one spirit", () => {
     const uniqueCards = cards
       .filter((card) => card.type === "unique")

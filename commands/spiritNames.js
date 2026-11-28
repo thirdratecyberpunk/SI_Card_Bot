@@ -15,7 +15,15 @@
        powerProgression: (optional) power progression image url
        incarna: (optional) { aliases, panel: [front_url, empowered_url?] }
        healingCards: (optional) [{ id, name, title, panel: [front_url, back_url] }]
-       aspects: [{ id: "<spirit id>/<aspect slug>", name, emote, panel: [urls], incarna? }]
+       innates: (optional) [innate]
+       aspects: [{ id: "<spirit id>/<aspect slug>", name, emote, panel: [urls], incarna?, innates? }]
+   }
+ * where an innate is
+ *    {
+       id: "<owner id>/<innate slug>", name, speed: 'fast' | 'slow',
+       targetType: 'land' | 'spirit', range: (land only) { from, distance },
+       target, note?, replaces?: id of the spirit innate an aspect's innate replaces,
+       levels: [{ elements: { sun: 1, ... }, orElements?, requirement?, effect }]
    }
  */
 const spirits = require("../data/spirits.json");
@@ -37,6 +45,23 @@ const incarna = spirits.flatMap((spirit) => [
 
 const healingCards = spirits.flatMap((spirit) => spirit.healingCards ?? []);
 
+// Every innate power, whether it belongs to a spirit or to one of its
+// aspects, with the names of its owners attached for display.
+const innates = spirits.flatMap((spirit) => [
+  ...(spirit.innates ?? []).map((innate) => ({
+    ...innate,
+    spirit: spirit.name,
+  })),
+  ...spirit.aspects.flatMap((aspect) =>
+    (aspect.innates ?? []).map((innate) => ({
+      ...innate,
+      spirit: spirit.name,
+      aspect: aspect.name,
+    })),
+  ),
+]);
+
 exports.spirits = spirits;
 exports.incarna = incarna;
 exports.healingCards = healingCards;
+exports.innates = innates;
