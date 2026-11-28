@@ -122,6 +122,7 @@ site under `docs/`) rather than editing it by hand.
 - `/healing <card> [side]`
 - `/help [command]`
 - `/incarna <spirit> [side]`
+- `/innate <name>`
 - `/invaderdeck <leading> <leading_level> [supporting] [supporting_level]`
 - `/major <card>`
 - `/minor <card>`

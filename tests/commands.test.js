@@ -38,6 +38,7 @@ const fearDeck = require("../commands/fearDeck.js");
 const healing = require("../commands/healing.js");
 const help = require("../commands/help.js");
 const incarna = require("../commands/incarna.js");
+const innate = require("../commands/innate.js");
 const major = require("../commands/major.js");
 const minor = require("../commands/minor.js");
 const power = require("../commands/power.js");
@@ -469,6 +470,89 @@ describe("incarna", () => {
     expect(msg.channel.send).toHaveBeenCalledWith(
       "https://cdn.callofthedahanways.com/spirits/covets-gleaming-shards-of-earth/incarna/panel-1.png",
     );
+  });
+});
+
+describe("innate", () => {
+  const { innates } = require("../commands/spiritNames.js");
+
+  it("lays a spirit's innate out like its panel", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, ["Massive", "Flooding"]);
+    const lines = msg.channel.send.mock.calls[0][0].split("\n");
+    expect(lines[0]).toBe("### MASSIVE FLOODING");
+    expect(lines[1]).toBe("-# River Surges in Sunlight");
+    expect(lines[2]).toBe(
+      "**Speed** <:SpeedSlow:1181395807342178344> Slow  |  **Range** <:SacredSitePresence:1386717220817604646> 1  |  **Target Land** Any",
+    );
+    // one line per threshold, elements first
+    expect(lines.slice(4)).toHaveLength(3);
+    expect(lines[4]).toBe(
+      "**1**<:ESun:852590484353843200> **2**<:EWater:852604219894398986>  Push 1 <:InvaderExplorer:1386717229403345057>/<:InvaderTown:1386717208595529819>.",
+    );
+  });
+
+  it("names the aspect and the innate it replaces", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, ["Lightning-Torn", "Skies"]);
+    expect(msg.channel.send.mock.calls[0][0]).toContain(
+      "-# Lightning's Swift Strike · Pandemonium aspect · replaces Thundering Destruction",
+    );
+  });
+
+  it("swaps icon words in rules text for their emoji", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, ["Why", "Don't", "You"]);
+    const sent = msg.channel.send.mock.calls[0][0];
+    expect(sent).toContain("Add 1 <:TokenStrife:852366051848093756>.");
+    expect(sent).toContain(
+      "**3**<:ESun:852590484353843200> **or** **3**<:EFire:852590485549744180>",
+    );
+  });
+
+  it("shows the spirit's incarna as its emoji", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, ["Leave", "a", "Trail"]);
+    const sent = msg.channel.send.mock.calls[0][0];
+    const incarna = "<:IncarnaBreathOfDarknessBoDDYS:1386717457414225930>";
+    expect(sent).toContain(`You may Push ${incarna}.`);
+    expect(sent).toContain("-# Breath of Darkness Down Your Spine");
+  });
+
+  it("finds the closest innate for a partial or misspelt name", () => {
+    expect(innate.findInnate("lets see").name).toBe("Let's See What Happens");
+    expect(innate.findInnate("thundring").name).toBe("Thundering Destruction");
+    expect(innate.findInnate("storm wind").name).toBe(
+      "Exaltation of the Storm-Wind",
+    );
+  });
+
+  it("says so when nothing is close", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, ["xyzzy"]);
+    expect(msg.channel.send).toHaveBeenCalledWith(
+      expect.stringContaining('No innate power matches "xyzzy"'),
+    );
+  });
+
+  it("shows usage when given no args", async () => {
+    const msg = createMockMessage();
+    await innate.execute(msg, []);
+    expect(msg.channel.send).toHaveBeenCalledWith(
+      expect.stringContaining("Usage: /innate"),
+    );
+  });
+
+  it("fits every innate in one Discord message", () => {
+    for (const each of innates) {
+      expect(innate.formatInnate(each).length).toBeLessThanOrEqual(2000);
+    }
+  });
+
+  it("finds every innate by its own name", () => {
+    for (const each of innates) {
+      expect(innate.findInnate(each.name).id).toBe(each.id);
+    }
   });
 });
 

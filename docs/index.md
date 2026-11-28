@@ -22,6 +22,7 @@ layout: default
 - [/healing](commands/healing.html) - Get a healing card
 - [/help](commands/help.html) - lists of commands
 - [/incarna](commands/incarna.html) - Get an incarna
+- [/innate](commands/innate.html) - Shows the text of a spirit's or aspect's innate power.
 - [/invaderdeck](commands/invaderdeck.html) - Calculates the invader deck for a given adversary/double adversary set up.
 - [/major](commands/major.html) - Major card search
 - [/minor](commands/minor.html) - Minor card search

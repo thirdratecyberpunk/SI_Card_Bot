@@ -23,8 +23,10 @@ lookups the commands use; the data files are the only place to edit.
   name does.
 - **Owned entities nest inside their owner** and get a scoped id
   `<owner id>/<slug>`. Something is nested when it belongs to exactly one
-  owner and doesn't exist without it: a spirit's aspects, incarna and healing
-  cards.
+  owner and doesn't exist without it: a spirit's aspects, innate powers,
+  incarna and healing cards. An aspect's innates nest in the aspect
+  (`<spirit id>/<aspect slug>/<innate slug>`), and say which spirit innate
+  they swap out with `replaces` (an id).
 - **Independent entities are referenced by id**: anything shared, or looked
   up in its own right. A spirit's `uniques` point at cards (by SICK slug); an
   adversary rule's `exceptions` point at other adversaries.
@@ -38,6 +40,8 @@ lookups the commands use; the data files are the only place to edit.
 
 ```
 Spirit ──< Aspect ──○ Incarna       (nested)
+   │           └──< Innate          (nested)
+   ├──< Innate ──< Level            (nested)
    ├──○ Incarna                     (nested)
    ├──< Healing card                (nested)
    └──> Card (type: unique)         (by id, via `uniques`)

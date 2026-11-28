@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "spirit.schema.json",
   "title": "Spirit",
-  "description": "A spirit, including everything that belongs only to it: its aspects, incarna and healing cards. data/spirits.json is an array of these.",
+  "description": "A spirit, including everything that belongs only to it: its innate powers, aspects, incarna and healing cards. data/spirits.json is an array of these.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -57,6 +57,12 @@
       "items": { "$ref": "#/$defs/healingCard" },
       "minItems": 1
     },
+    "innates": {
+      "description": "The spirit's innate powers, as printed on its panel (or, for Wounded Waters Bleeding, gained on healing).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/innate" },
+      "minItems": 1
+    },
     "aspects": {
       "type": "array",
       "items": { "$ref": "#/$defs/aspect" }
@@ -73,7 +79,13 @@
         "name": { "$ref": "common.schema.json#/$defs/text" },
         "emote": { "$ref": "common.schema.json#/$defs/emote" },
         "panel": { "$ref": "common.schema.json#/$defs/panel" },
-        "incarna": { "$ref": "#/$defs/incarna" }
+        "incarna": { "$ref": "#/$defs/incarna" },
+        "innates": {
+          "description": "Innate powers the aspect adds or swaps in.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/innate" },
+          "minItems": 1
+        }
       }
     },
     "incarna": {
@@ -109,6 +121,111 @@
           "$ref": "common.schema.json#/$defs/text"
         },
         "panel": { "$ref": "common.schema.json#/$defs/doubleSidedPanel" }
+      }
+    },
+    "innate": {
+      "description": "An innate power. Nested in the spirit or aspect it belongs to; its id is '<owner id>/<innate slug>'.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "speed", "targetType", "target", "levels"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/scopedId" },
+        "name": { "$ref": "common.schema.json#/$defs/text" },
+        "speed": {
+          "enum": ["fast", "slow"]
+        },
+        "targetType": {
+          "description": "Whether the power targets a land or a Spirit.",
+          "enum": ["land", "spirit"]
+        },
+        "range": {
+          "description": "Range of a land-targeting power: how far from which of your pieces (e.g. Presence, Sacred Site, Incarna). Absent for Spirit-targeting powers.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from", "distance"],
+          "properties": {
+            "from": { "$ref": "common.schema.json#/$defs/text" },
+            "distance": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "target": {
+          "description": "Target requirement as printed, e.g. 'Any', 'Coastal', 'Invaders', 'Another Spirit', 'Yourself'.",
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "description": "Rules text printed on the power outside its levels.",
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "replaces": {
+          "description": "For an aspect's (or healed) innate: id of the spirit innate it replaces.",
+          "$ref": "common.schema.json#/$defs/scopedId"
+        },
+        "levels": {
+          "description": "Element thresholds, lowest first.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/innateLevel" },
+          "minItems": 1
+        }
+      }
+    },
+    "innateLevel": {
+      "description": "One threshold of an innate power.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["elements", "effect"],
+      "properties": {
+        "elements": { "$ref": "#/$defs/elements" },
+        "orElements": {
+          "description": "An alternative set of elements that also meets this threshold.",
+          "$ref": "#/$defs/elements"
+        },
+        "requirement": {
+          "description": "Anything else the threshold needs or costs, e.g. 'Pay 7 Energy', '3 Beasts in Target Land'.",
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "effect": { "$ref": "common.schema.json#/$defs/text" }
+      }
+    },
+    "elements": {
+      "description": "Elements required, by element name.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sun": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "moon": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fire": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "air": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "water": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "earth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "plant": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "animal": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     }
   }

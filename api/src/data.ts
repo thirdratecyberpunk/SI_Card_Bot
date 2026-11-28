@@ -20,12 +20,39 @@ export interface Incarna {
   panel: string[];
 }
 
+export type Elements = Partial<
+  Record<
+    "sun" | "moon" | "fire" | "air" | "water" | "earth" | "plant" | "animal",
+    number
+  >
+>;
+
+export interface InnateLevel {
+  elements: Elements;
+  orElements?: Elements;
+  requirement?: string;
+  effect: string;
+}
+
+export interface Innate {
+  id: string;
+  name: string;
+  speed: "fast" | "slow";
+  targetType: "land" | "spirit";
+  range?: { from: string; distance: number };
+  target: string;
+  note?: string;
+  replaces?: string;
+  levels: InnateLevel[];
+}
+
 export interface Aspect {
   id: string;
   name: string;
   emote: string;
   panel: string[];
   incarna?: Incarna;
+  innates?: Innate[];
 }
 
 export interface HealingCard {
@@ -49,6 +76,7 @@ export interface Spirit {
   extraPanels?: { name: string; panel: string[] }[];
   incarna?: Incarna;
   healingCards?: HealingCard[];
+  innates?: Innate[];
   aspects: Aspect[];
 }
 

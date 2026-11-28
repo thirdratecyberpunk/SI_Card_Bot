@@ -50,6 +50,7 @@ describe("command loader (used by index.ts, help.js, and the docs generator)", (
       "aspects",
       "healing",
       "incarna",
+      "innate",
       "scenario",
       "invaderdeck",
       "progression",
