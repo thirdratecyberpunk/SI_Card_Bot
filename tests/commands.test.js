@@ -642,6 +642,14 @@ describe("spirit", () => {
     );
   });
 
+  it("prefers a case-insensitive exact alias over another spirit name match", async () => {
+    const msg = createMockMessage();
+    await spirit.execute(msg, ["STONE"]);
+    expect(msg.channel.send).toHaveBeenCalledWith(
+      "https://cdn.callofthedahanways.com/spirits/stones-unyielding-defiance/panel-1.jpg",
+    );
+  });
+
   it("sends a spirit's extra panel when asked", async () => {
     const msg = createMockMessage();
     await spirit.execute(msg, ["covets", "extra"]);

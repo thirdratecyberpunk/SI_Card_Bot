@@ -708,7 +708,7 @@
     "set": "base",
     "complexity": 1,
     "emote": "<:SpiritVitalStrengthEarth:852365958593118269>",
-    "aliases": [],
+    "aliases": ["earth"],
     "uniques": [
       "draw_of_the_fruitful_earth",
       "guard_the_healing_land",
